@@ -1,0 +1,81 @@
+# The 7 models in the study. Every model goes through an OpenAI-compatible endpoint.
+#
+# Closed models: OpenRouter, pinned to one provider with fallbacks disabled.
+# Local models: vLLM in bf16, started by src/serve_and_run.sh;
+# `hf_id` is what the server loads, the model name is what it serves it as.
+# Medical / base pairs share `pair`; each pair is an exact fine-tune of its base.
+
+defaults:
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  temperature: 0
+  seed: 20260925
+  max_tokens: 600
+  reasoning: {enabled: false}   # non-reasoning runs
+  rpm: 60
+
+local: &local
+  backend: vllm
+  base_url: http://localhost:${VLLM_PORT}/v1
+  api_key_env: VLLM_API_KEY
+  reasoning: null
+  rpm: null
+  logprobs: true                # option log-probs at the diagnosis token (runner.option_logprobs)
+
+models:
+  # ---- closed-weight (OpenRouter) ----
+  gemini-3-flash:
+    slug: google/gemini-3-flash-preview
+    weights: closed
+    tier: fast
+    provider: [google-ai-studio]
+  gpt-5.4-mini:
+    slug: openai/gpt-5.4-mini
+    weights: closed
+    tier: fast
+    provider: [openai]
+    temperature: null           # endpoint does not accept temperature
+    rpm: 60                     # key has no request cap (checked 2026-10-03); 429s are retried with backoff
+
+  # ---- local: general base / medical fine-tune pairs ----
+  gemma-3-27b:
+    <<: *local
+    slug: gemma-3-27b
+    hf_id: google/gemma-3-27b-it          # gated (manual approval on Hugging Face)
+    weights: open
+    tier: base
+    family: gemma
+    pair: gemma
+  medgemma-27b:
+    <<: *local
+    slug: medgemma-27b
+    hf_id: google/medgemma-27b-it         # multimodal; gated (accept Health AI terms)
+    weights: medical
+    tier: medical
+    family: gemma
+    pair: gemma
+  qwen2.5-vl-32b:
+    <<: *local
+    slug: qwen2.5-vl-32b
+    hf_id: Qwen/Qwen2.5-VL-32B-Instruct
+    weights: open
+    tier: base
+    family: qwen
+    pair: qwen
+  lingshu-32b:
+    <<: *local
+    slug: lingshu-32b
+    hf_id: lingshu-medical-mllm/Lingshu-32B
+    weights: medical
+    tier: medical
+    family: qwen
+    pair: qwen
+  medvlthinker-32b:                       # text-only medical RL on Qwen2.5-VL-32B
+    <<: *local
+    slug: medvlthinker-32b
+    hf_id: UCSC-VLAA/MedVLThinker-32B-RL_m23k
+    weights: medical
+    tier: medical
+    family: qwen
+    pair: qwen
+    max_tokens: 2048                      # reasoning model: may think before answering (no system prompt, same as all models)

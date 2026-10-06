@@ -1,0 +1,25 @@
+# environments and secrets
+.venv/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+gmon.out
+
+# dataset (download with src/get_data.sh)
+data/
+derived/images/
+
+# local only
+archive/
+logs/
+paper/
+slurm/
+
+# results: only the main run's parsed responses are committed;
+# tables and figures are regenerated from them by src/reproduce.sh
+results/raw/
+results/parsed/*
+!results/parsed/conjoint_main.csv
+results/analysis/
+results/validation/

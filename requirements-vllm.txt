@@ -1,0 +1,7 @@
+# Only needed to run the open and medical models locally (src/serve_and_run.sh).
+# Install into its own environment; vLLM pins its own numpy/torch. Versions used in our runs:
+vllm==0.30.0          # torch 2.13.0, transformers 5.18.0
+httpx==0.28.1
+pandas==3.0.6
+PyYAML==6.0.3
+tqdm==4.70.1
