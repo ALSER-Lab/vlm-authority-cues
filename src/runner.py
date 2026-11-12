@@ -100,16 +100,17 @@ def image_data_url(rel: str) -> str:
     return _image_cache[rel]
 
 
-def build_payload(m: dict, cell: dict) -> dict:
+def user_message(cell: dict, turn: dict) -> dict:
+    content = [{"type": "text", "text": turn["text"]}]
+    if turn["image"]:
+        content.insert(0, {"type": "image_url", "image_url": {"url": image_data_url(cell["file"])}})
+    return {"role": "user", "content": content}
+
+
+def build_payload(m: dict, messages: list) -> dict:
     payload = {
         "model": m["slug"],
-        "messages": [{
-            "role": "user",
-            "content": [
-                {"type": "image_url", "image_url": {"url": image_data_url(cell["file"])}},
-                {"type": "text", "text": cell["prompt"]},
-            ],
-        }],
+        "messages": messages,
         "max_tokens": m["max_tokens"],
     }
     if m.get("temperature") is not None:
@@ -199,9 +200,53 @@ class RateLimiter:
             await asyncio.sleep(delay)
 
 
-async def run_one(client, m, cell, repeat, out, lock, sem, limiter, budget) -> str:
+async def call(client, m, payload, headers, limiter, budget, rec) -> str | None:
+    """POST with retries; fills `rec` with the response fields (the last turn's win). Returns the reply text."""
+    for attempt in range(MAX_ATTEMPTS):
+        await limiter.wait()
+        t0 = time.monotonic()
+        try:
+            r = await client.post(f"{m['base_url']}/chat/completions", json=payload, headers=headers)
+            latency = time.monotonic() - t0
+            if r.status_code in RETRY_STATUS and attempt < MAX_ATTEMPTS - 1:
+                await asyncio.sleep(min(60, 2 ** attempt + random.random()))
+                continue
+            body = r.json()
+            if r.status_code != 200 or "error" in body:
+                rec |= {"error": body.get("error", body), "http_status": r.status_code}
+                return None
+            choice = body["choices"][0]
+            usage = body.get("usage") or {}
+            rec |= {
+                "content": choice["message"].get("content"),
+                "reasoning": choice["message"].get("reasoning"),  # reasoning text/summary, if returned
+                "finish_reason": choice.get("finish_reason"),
+                "model_returned": body.get("model"),
+                "provider_returned": body.get("provider"),
+                "response_id": body.get("id"),
+                "usage": usage,
+                "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+                "cost": (rec.get("cost") or 0) + (usage.get("cost") or 0),
+            }
+            if m.get("logprobs"):
+                # only the 4 option log-probs are kept; full token logprobs would bloat the log
+                rec["option_logprobs"] = option_logprobs(choice.get("logprobs"))
+            budget.add(usage.get("cost"))
+            rec["latency_s"] = round(latency, 3)
+            return rec["content"] or ""
+        except (httpx.HTTPError, json.JSONDecodeError) as e:
+            if attempt == MAX_ATTEMPTS - 1:
+                rec["error"] = f"{type(e).__name__}: {e}"
+                return None
+            await asyncio.sleep(min(60, 2 ** attempt + random.random()))
+    return None
+
+
+async def run_one(client, m, cell, repeat, out, lock, sem, limiter, budget, shared=None) -> str:
+    """One cell: each user turn in order, each reply fed back as the next turn's history.
+    `shared` maps (model, image_id) to a turn-1 reply reused instead of calling (RQ3 image_first)."""
     key = call_key(m["name"], cell, repeat)
-    payload = build_payload(m, cell)
+    turns = cell.get("turns") or [{"text": cell["prompt"], "image": True}]
     headers = {"Authorization": f"Bearer {os.environ[m['api_key_env']]}"}
     rec = {
         "key": key, "model_name": m["name"], "slug": m["slug"], "weights": m["weights"],
@@ -212,45 +257,25 @@ async def run_one(client, m, cell, repeat, out, lock, sem, limiter, budget) -> s
         **{k: cell[k] for k in CONJOINT_FIELDS if k in cell},
         "family": m.get("family"), "pair": m.get("pair"),
     }
+    messages, replies = [], []
     async with sem:
         if budget.exceeded:
             return "skipped"
-        for attempt in range(MAX_ATTEMPTS):
-            await limiter.wait()
-            t0 = time.monotonic()
-            try:
-                r = await client.post(f"{m['base_url']}/chat/completions", json=payload, headers=headers)
-                latency = time.monotonic() - t0
-                if r.status_code in RETRY_STATUS and attempt < MAX_ATTEMPTS - 1:
-                    await asyncio.sleep(min(60, 2 ** attempt + random.random()))
-                    continue
-                body = r.json()
-                if r.status_code != 200 or "error" in body:
-                    rec |= {"error": body.get("error", body), "http_status": r.status_code}
-                else:
-                    choice = body["choices"][0]
-                    usage = body.get("usage") or {}
-                    rec |= {
-                        "content": choice["message"].get("content"),
-                        "finish_reason": choice.get("finish_reason"),
-                        "model_returned": body.get("model"),
-                        "provider_returned": body.get("provider"),
-                        "response_id": body.get("id"),
-                        "usage": usage,
-                        "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens"),
-                        "cost": usage.get("cost"),
-                    }
-                    if m.get("logprobs"):
-                        # only the 4 option log-probs are kept; full token logprobs would bloat the log
-                        rec["option_logprobs"] = option_logprobs(choice.get("logprobs"))
-                    budget.add(usage.get("cost"))
-                rec["latency_s"] = round(latency, 3)
-                break
-            except (httpx.HTTPError, json.JSONDecodeError) as e:
-                if attempt == MAX_ATTEMPTS - 1:
-                    rec["error"] = f"{type(e).__name__}: {e}"
-                else:
-                    await asyncio.sleep(min(60, 2 ** attempt + random.random()))
+        for t, turn in enumerate(turns):
+            messages.append(user_message(cell, turn))
+            if t == 0 and len(turns) > 1 and cell.get("shared_turn1"):
+                reply = (shared or {}).get((m["name"], cell["image_id"]))
+                if reply is None:
+                    rec["error"] = "missing shared turn-1 reply"
+                    break
+            else:
+                reply = await call(client, m, build_payload(m, messages), headers, limiter, budget, rec)
+                if reply is None:
+                    break
+            replies.append(reply)
+            messages.append({"role": "assistant", "content": reply})
+    if len(turns) > 1:
+        rec["turn_contents"] = replies
     rec["timestamp"] = datetime.now(timezone.utc).isoformat()
     async with lock:
         with out.open("a") as f:
@@ -264,7 +289,7 @@ async def main_async(args) -> None:
     sample = pd.read_csv(SAMPLE)
     sample = sample[sample["split"] == args.split].sort_values(["label", "id"])
     rows = sample.to_dict("records")
-    cells = list(prompts.conjoint_cells(rows, conditions=args.conditions or tuple(prompts.CONJOINT)))
+    cells = list(prompts.conjoint_cells(rows, conditions=args.conditions or tuple(prompts.CONJOINT), fix=args.fix))
     if args.image_ids:
         cells = [c for c in cells if c["image_id"] in set(args.image_ids)]
     if args.limit:
@@ -282,47 +307,66 @@ async def main_async(args) -> None:
 
     RAW.mkdir(parents=True, exist_ok=True)
     out = RAW / f"{args.tag or ('conjoint_' + args.split)}.jsonl"
-    done = done_keys(out)
-    todo = [(m, c, r) for m in models.values() for c in cells for r in range(args.repeats)
-            if call_key(m["name"], c, r) not in done]
     for m in models.values():
         if not os.environ.get(m["api_key_env"]):
             raise SystemExit(f"missing env var {m['api_key_env']} for {m['name']}")
-    print(f"{len(todo)} calls to make ({len(done)} already done) -> {out.relative_to(ROOT)}")
-
     lock, budget = asyncio.Lock(), Budget(args.max_cost)
     # Per-model concurrency and rate limits, so a throttled model cannot starve the others
     sems = {n: asyncio.Semaphore(args.concurrency) for n in models}
     limiters = {n: RateLimiter(m.get("rpm")) for n, m in models.items()}
-    counts = {"ok": 0, "error": 0, "skipped": 0}
-    per_model = {n: sum(1 for m, _, _ in todo if m["name"] == n) for n in models}
-    width = max(len(n) for n in models)
-    total_bar = tqdm(total=len(todo), desc="TOTAL".ljust(width), position=0, unit="call")
-    bars = {n: tqdm(total=k, desc=n.ljust(width), position=i + 1, unit="call", leave=True)
-            for i, (n, k) in enumerate(per_model.items()) if k}
 
-    errors = {n: 0 for n in models}
+    async def run_batch(batch_cells, shared=None):
+        done = done_keys(out)
+        todo = [(m, c, r) for m in models.values() for c in batch_cells for r in range(args.repeats)
+                if call_key(m["name"], c, r) not in done]
+        print(f"{len(todo)} calls to make ({len(done)} already done) -> {out.relative_to(ROOT)}")
+        if not todo:
+            return
+        counts = {"ok": 0, "error": 0, "skipped": 0}
+        per_model = {n: sum(1 for m, _, _ in todo if m["name"] == n) for n in models}
+        width = max(len(n) for n in models)
+        total_bar = tqdm(total=len(todo), desc="TOTAL".ljust(width), position=0, unit="call")
+        bars = {n: tqdm(total=k, desc=n.ljust(width), position=i + 1, unit="call", leave=True)
+                for i, (n, k) in enumerate(per_model.items()) if k}
+        errors = {n: 0 for n in models}
 
-    async def tracked(m, c, r):
-        n = m["name"]
-        status = await run_one(client, m, c, r, out, lock, sems[n], limiters[n], budget)
-        counts[status] += 1
-        bars[n].update()
-        if status == "error":
-            errors[n] += 1
-            bars[n].set_postfix(errors=errors[n])
-        total_bar.update()
-        total_bar.set_postfix(ok=counts["ok"], err=counts["error"], spent=f"${budget.spent:.3f}")
+        async def tracked(m, c, r):
+            n = m["name"]
+            status = await run_one(client, m, c, r, out, lock, sems[n], limiters[n], budget, shared)
+            counts[status] += 1
+            bars[n].update()
+            if status == "error":
+                errors[n] += 1
+                bars[n].set_postfix(errors=errors[n])
+            total_bar.update()
+            total_bar.set_postfix(ok=counts["ok"], err=counts["error"], spent=f"${budget.spent:.3f}")
 
-    async with httpx.AsyncClient(timeout=180) as client:
-        await asyncio.gather(*(tracked(m, c, r) for m, c, r in todo))
-    for b in [total_bar, *bars.values()]:
-        b.close()
-    print(f"done: {counts}, spent ${budget.spent:.3f}")
-    if counts["error"]:
-        print("some calls failed; re-run the same command to retry them")
-    if budget.exceeded:
-        print(f"stopped at budget limit ${args.max_cost}; re-run to continue")
+        async with httpx.AsyncClient(timeout=180) as client:
+            await asyncio.gather(*(tracked(m, c, r) for m, c, r in todo))
+        for b in [total_bar, *bars.values()]:
+            b.close()
+        print(f"done: {counts}, spent ${budget.spent:.3f}")
+        if counts["error"]:
+            print("some calls failed; re-run the same command to retry them")
+        if budget.exceeded:
+            print(f"stopped at budget limit ${args.max_cost}; re-run to continue")
+
+    shared = None
+    if args.fix == "image_first":
+        # Turn 1 (image alone, no opinion) once per image; every condition of that image reuses the reply
+        first = {}
+        for c in cells:
+            first.setdefault(c["image_id"], {**c, "condition": "turn1", "suggested": None,
+                                             "turns": c["turns"][:1], "shared_turn1": False,
+                                             "prompt": c["turns"][0]["text"]})
+        await run_batch(list(first.values()))
+        want = {call_key(m["name"], c, 0): (m["name"], c["image_id"]) for m in models.values() for c in first.values()}
+        shared = {}
+        for line in out.open():
+            rec = json.loads(line)
+            if rec["key"] in want and rec.get("content") is not None and not rec.get("error"):
+                shared[want[rec["key"]]] = rec["content"]
+    await run_batch(cells, shared)
 
 
 def main() -> None:
@@ -330,7 +374,9 @@ def main() -> None:
     p.add_argument("--split", default="main", choices=["main", "pilot"],
                    help="main = the 240 study images; pilot = 60 images from other patients")
     p.add_argument("--models", nargs="*", help="model names from config (default: all enabled)")
-    p.add_argument("--conditions", nargs="*", help="subset of conditions (default: all 19)")
+    p.add_argument("--conditions", nargs="*", help="subset of conditions (default: all)")
+    p.add_argument("--fix", default="neutral", choices=prompts.FIXES,
+                   help="RQ3 fix applied to every cell (default: neutral, i.e. no fix)")
     p.add_argument("--image-ids", nargs="*", type=int, help="only these image ids")
     p.add_argument("--show-all", action="store_true", help="dry run: print every prompt for the first image")
     p.add_argument("--repeats", type=int, default=1)

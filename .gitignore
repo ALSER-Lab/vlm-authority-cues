@@ -16,10 +16,18 @@ logs/
 paper/
 slurm/
 
-# results: only the main run's parsed responses are committed;
+# results: only parsed responses are committed;
 # tables and figures are regenerated from them by src/reproduce.sh
 results/raw/
 results/parsed/*
 !results/parsed/conjoint_main.csv
+!results/parsed/rq1.csv
+!results/parsed/rq1_plain_resident.csv
+!results/parsed/rq2_record.csv
+!results/parsed/rq2_reasoning.csv
+!results/parsed/beliefs.csv
+!results/parsed/rq3_*.csv
 results/analysis/
 results/validation/
+
+plan.md

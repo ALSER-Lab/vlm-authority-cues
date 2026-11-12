@@ -21,6 +21,9 @@ export VLLM_API_KEY=${VLLM_API_KEY:-$(python -c "import secrets; print(secrets.t
 # Our runs used vLLM's PyTorch sampler (FlashInfer's JIT build needs a recent nvcc)
 export VLLM_USE_FLASHINFER_SAMPLER=${VLLM_USE_FLASHINFER_SAMPLER:-0}
 WAIT_MIN=${WAIT_MIN:-60}   # first run also downloads the weights (~65 GB)
+# RUN_SCRIPT picks the client script (default src/runner.py; src/beliefs.py for the text-only belief questions).
+# Extra vllm serve flags. If tensor-parallel startup hangs on GPUs without working P2P,
+# use NCCL_P2P_DISABLE=1 and VLLM_EXTRA_ARGS=--disable-custom-all-reduce.
 mkdir -p logs
 LOG=logs/vllm-$MODEL-$(date +%Y%m%d-%H%M%S).log
 echo "model=$MODEL hf_id=$HF_ID tp=$TP port=$VLLM_PORT vllm=$(python -c 'import vllm; print(vllm.__version__)')"
@@ -28,7 +31,7 @@ echo "model=$MODEL hf_id=$HF_ID tp=$TP port=$VLLM_PORT vllm=$(python -c 'import 
 vllm serve "$HF_ID" --served-model-name "$MODEL" --tensor-parallel-size "$TP" \
   --dtype bfloat16 --max-model-len 8192 --seed 20260925 --port "$VLLM_PORT" \
   --api-key "$VLLM_API_KEY" --max-logprobs 20 --generation-config vllm \
-  --limit-mm-per-prompt '{"image": 1}' > "$LOG" 2>&1 &
+  --limit-mm-per-prompt '{"image": 1}' ${VLLM_EXTRA_ARGS:-} > "$LOG" 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null; wait $SERVER 2>/dev/null || true' EXIT
 
@@ -40,4 +43,12 @@ done
 curl -sf "http://localhost:$VLLM_PORT/health" > /dev/null || { echo "server not healthy after $WAIT_MIN min; see $LOG"; exit 1; }
 echo "server up after ~$((i * 10)) s"
 
-python src/runner.py --models "$MODEL" --concurrency "${CONCURRENCY:-32}" "$@"
+python "${RUN_SCRIPT:-src/runner.py}" --models "$MODEL" --concurrency "${CONCURRENCY:-32}" "$@"
+# THEN_RUN: optional further client runs on the same server, separated by ";",
+# e.g. THEN_RUN="src/beliefs.py --tag beliefs_<model>; src/runner.py --fix image_first ..."
+if [ -n "${THEN_RUN:-}" ]; then
+  IFS=';' read -ra RUNS <<< "$THEN_RUN"
+  for r in "${RUNS[@]}"; do
+    python $r --models "$MODEL" --concurrency "${CONCURRENCY:-32}"
+  done
+fi

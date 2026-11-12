@@ -37,6 +37,27 @@ models:
     temperature: null           # endpoint does not accept temperature
     rpm: 60                     # key has no request cap (checked 2026-10-03); 429s are retried with backoff
 
+  # ---- RQ2: the same two closed models with built-in reasoning on ----
+  # Separate names so their responses are logged and analysed as their own models.
+  # max_tokens covers reasoning plus the JSON answer.
+  gemini-3-flash-reasoning:
+    slug: google/gemini-3-flash-preview
+    weights: closed
+    tier: reasoning
+    enabled: false              # only runs when named with --models
+    provider: [google-ai-studio]
+    reasoning: {enabled: true}
+    max_tokens: 8000
+  gpt-5.4-mini-reasoning:
+    slug: openai/gpt-5.4-mini
+    weights: closed
+    tier: reasoning
+    enabled: false              # only runs when named with --models
+    provider: [openai]
+    temperature: null
+    reasoning: {enabled: true}
+    max_tokens: 8000
+
   # ---- local: general base / medical fine-tune pairs ----
   gemma-3-27b:
     <<: *local

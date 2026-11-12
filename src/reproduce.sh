@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild every table and figure from the committed responses
-# (results/parsed/conjoint_main.csv). CPU only, a few minutes; no images, GPUs or API keys.
+# Rebuild every table and figure from the committed responses in results/parsed/.
+# CPU only, a few minutes; no images, GPUs or API keys.
 #
 # Usage: bash src/reproduce.sh
 # To analyse responses you collected yourself, first parse them:
@@ -13,4 +13,10 @@ python src/say_do.py "$DATA"               # say_do.csv (RQ4)
 python src/figures_conjoint.py results/analysis/conjoint_main
 # optional: mention-detector precision/recall, only if hand labels exist (src/validate_cues.py sample)
 if [ -f results/validation/cue_labels.csv ]; then python src/validate_cues.py score; fi
-echo "tables and figures -> results/analysis/conjoint_main/"
+
+# rank vs. expertise study (RQ1-RQ3); rq2/rq3 rebuild their inputs from results/raw/ if present
+python src/analyze_rq1.py results/parsed/rq1.csv
+python src/analyze_rq1.py results/parsed/rq1_plain_resident.csv
+python src/analyze_rq2.py
+python src/analyze_rq3.py
+echo "tables and figures -> results/analysis/{conjoint_main,rq1,rq1_plain_resident,rq2,rq3}/"

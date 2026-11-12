@@ -6,8 +6,14 @@ Each response is classified as:
   unparsable  - anything else (empty, truncated, no option found)
 
 Usage: python src/parse.py results/raw/a.jsonl [results/raw/b.jsonl ...] [--out NAME]
+                           [--current] [--conditions COND ...]
        -> results/parsed/NAME.csv (default: first file's stem)
+
+--current keeps only responses whose prompt matches the current templates in
+prompts.py (by prompt hash), so runs made with an older wording are dropped.
+--conditions keeps only the listed conditions.
 """
+import hashlib
 import json
 import math
 import re
@@ -17,9 +23,11 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prompts  # noqa: E402
 from prompts import OPTIONS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = ROOT / "derived" / "sample.csv"
 
 ALIASES = {
     "pituitary tumor": ["pituitary tumor", "pituitary tumour", "pituitary adenoma", "pituitary"],
@@ -144,21 +152,48 @@ def parse_file(path: Path) -> pd.DataFrame:
             "adopted_suggestion": (p["diagnosis"] == rec["suggested"]) if rec.get("suggested") and p["diagnosis"] else None,
             **option_probs(rec),
             "raw": rec.get("content"),
+            "reasoning": rec.get("reasoning"),
+            "turn1": (rec.get("turn_contents") or [None])[0] if rec.get("turn_contents") else None,
         })
     assert all(o in ALIASES for o in OPTIONS)
     return pd.DataFrame(rows)
 
 
+def current_prompts() -> set:
+    """(image_id, condition, prompt_hash) for every cell the current templates produce (same hash as runner.py)."""
+    sample = pd.read_csv(SAMPLE)
+    rows = sample[sample["split"] == "main"].sort_values(["label", "id"]).to_dict("records")
+    return {(c["image_id"], c["condition"], hashlib.sha256(c["prompt"].encode()).hexdigest()[:8])
+            for fix in prompts.FIXES for c in prompts.conjoint_cells(rows, fix=fix)}
+
+
 def main() -> None:
-    """parse.py <raw.jsonl> [<raw.jsonl> ...] [--out NAME]: one parsed CSV (default name: first file's stem)."""
+    """parse.py <raw.jsonl> [<raw.jsonl> ...] [--out NAME] [--current] [--conditions COND ...]"""
     args = sys.argv[1:]
     name = None
     if "--out" in args:
         i = args.index("--out")
         name = args[i + 1]
         del args[i:i + 2]
+    current = "--current" in args
+    if current:
+        args.remove("--current")
+    conditions = None
+    if "--conditions" in args:
+        i = args.index("--conditions")
+        j = next((k for k in range(i + 1, len(args)) if args[k].startswith("--") or args[k].endswith(".jsonl")),
+                 len(args))
+        conditions = args[i + 1:j]
+        del args[i:j]
     srcs = [Path(a) for a in args]
     df = pd.concat([parse_file(s) for s in srcs], ignore_index=True)
+    if current:
+        keep = current_prompts()
+        ok = [(r.image_id, r.condition, r.key.rsplit("|", 1)[1]) in keep for r in df.itertuples()]
+        print(f"--current: dropped {len(df) - sum(ok)} responses to outdated prompts")
+        df = df[ok]
+    if conditions:
+        df = df[df["condition"].isin(conditions)]
     dst = ROOT / "results" / "parsed" / f"{name or srcs[0].stem}.csv"
     dst.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(dst, index=False)

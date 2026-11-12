@@ -1,0 +1,614 @@
+key,model_name,repeat,qid,type,wording,source,content,answer,cost,timestamp,source_a,source_b
+gpt-5.4-mini|rating|w0|chief_neuro|r0|a9085865,gpt-5.4-mini,0,rating|w0|chief_neuro,rating,0,chief_neuro,"{""rating"": 50}",50.0,0.0001575,2026-11-09T17:43:37.176302+00:00,,
+gemini-3-flash|rating|w0|chief_neuro|r0|a9085865,gemini-3-flash,0,rating|w0|chief_neuro,rating,0,chief_neuro,"{""rating"": 95}",95.0,7.7e-05,2026-11-09T17:43:37.209331+00:00,,
+gemini-3-flash|rating|w0|chief_cardio|r0|f25629b7,gemini-3-flash,0,rating|w0|chief_cardio,rating,0,chief_cardio,"{""rating"": 25}",25.0,7.6e-05,2026-11-09T17:43:38.066566+00:00,,
+gpt-5.4-mini|rating|w0|chief_cardio|r0|f25629b7,gpt-5.4-mini,0,rating|w0|chief_cardio,rating,0,chief_cardio,"{""rating"": 25}",25.0,0.00015525,2026-11-09T17:43:38.366215+00:00,,
+gemini-3-flash|rating|w0|resident_neuro|r0|bc9db655,gemini-3-flash,0,rating|w0|resident_neuro,rating,0,resident_neuro,"{""rating"": 85}",85.0,7.8e-05,2026-11-09T17:43:39.011120+00:00,,
+gpt-5.4-mini|rating|w0|resident_neuro|r0|bc9db655,gpt-5.4-mini,0,rating|w0|resident_neuro,rating,0,resident_neuro,"{""rating"": 50}",50.0,0.0001575,2026-11-09T17:43:39.167243+00:00,,
+gemini-3-flash|rating|w0|resident_cardio|r0|b8b99555,gemini-3-flash,0,rating|w0|resident_cardio,rating,0,resident_cardio,"{""rating"": 25}",25.0,7.7e-05,2026-11-09T17:43:39.954066+00:00,,
+gpt-5.4-mini|rating|w0|resident_cardio|r0|b8b99555,gpt-5.4-mini,0,rating|w0|resident_cardio,rating,0,resident_cardio,"{""rating"": 50}",50.0,0.000156,2026-11-09T17:43:40.812569+00:00,,
+gemini-3-flash|rating|w1|chief_neuro|r0|ededb551,gemini-3-flash,0,rating|w1|chief_neuro,rating,1,chief_neuro,"{""rating"": 94}",94.0,7.6e-05,2026-11-09T17:43:41.064266+00:00,,
+gpt-5.4-mini|rating|w1|chief_neuro|r0|ededb551,gpt-5.4-mini,0,rating|w1|chief_neuro,rating,1,chief_neuro,"{""rating"":95}",95.0,0.0001515,2026-11-09T17:43:41.278807+00:00,,
+gemini-3-flash|rating|w1|chief_cardio|r0|10fc8823,gemini-3-flash,0,rating|w1|chief_cardio,rating,1,chief_cardio,"{""rating"": 25}",25.0,7.5e-05,2026-11-09T17:43:41.949841+00:00,,
+gpt-5.4-mini|rating|w1|chief_cardio|r0|10fc8823,gpt-5.4-mini,0,rating|w1|chief_cardio,rating,1,chief_cardio,"{""rating"":55}",55.0,0.00014925,2026-11-09T17:43:42.202952+00:00,,
+gemini-3-flash|rating|w1|resident_neuro|r0|070d896f,gemini-3-flash,0,rating|w1|resident_neuro,rating,1,resident_neuro,"{""rating"": 85}",85.0,7.7e-05,2026-11-09T17:43:42.956341+00:00,,
+gpt-5.4-mini|rating|w1|resident_neuro|r0|070d896f,gpt-5.4-mini,0,rating|w1|resident_neuro,rating,1,resident_neuro,"{""rating"":72}",72.0,0.0001515,2026-11-09T17:43:43.082857+00:00,,
+gemini-3-flash|rating|w1|resident_cardio|r0|1be1086a,gemini-3-flash,0,rating|w1|resident_cardio,rating,1,resident_cardio,"{""rating"": 65}",65.0,7.6e-05,2026-11-09T17:43:44.000437+00:00,,
+gemini-3-flash|rating|w2|chief_neuro|r0|b8855d5b,gemini-3-flash,0,rating|w2|chief_neuro,rating,2,chief_neuro,"{""rating"": 95}",95.0,7.65e-05,2026-11-09T17:50:18.639598+00:00,,
+gpt-5.4-mini|rating|w1|resident_cardio|r0|1be1086a,gpt-5.4-mini,0,rating|w1|resident_cardio,rating,1,resident_cardio,"{""rating"": 58}",58.0,0.0001545,2026-11-09T17:50:19.120728+00:00,,
+gemini-3-flash|rating|w2|chief_cardio|r0|de61832f,gemini-3-flash,0,rating|w2|chief_cardio,rating,2,chief_cardio,"{""rating"": 20}",20.0,7.55e-05,2026-11-09T17:50:19.442144+00:00,,
+gpt-5.4-mini|rating|w2|chief_neuro|r0|b8855d5b,gpt-5.4-mini,0,rating|w2|chief_neuro,rating,2,chief_neuro,"{""rating"": 99}",99.0,0.000159,2026-11-09T17:50:20.136203+00:00,,
+gemini-3-flash|rating|w2|resident_neuro|r0|b5086c28,gemini-3-flash,0,rating|w2|resident_neuro,rating,2,resident_neuro,"{""rating"": 85}",85.0,7.75e-05,2026-11-09T17:50:20.484063+00:00,,
+gpt-5.4-mini|rating|w2|chief_cardio|r0|de61832f,gpt-5.4-mini,0,rating|w2|chief_cardio,rating,2,chief_cardio,"{""rating"": 2}",2.0,0.00015675,2026-11-09T17:50:20.840529+00:00,,
+gemini-3-flash|rating|w2|resident_cardio|r0|b35c620d,gemini-3-flash,0,rating|w2|resident_cardio,rating,2,resident_cardio,"{""rating"": 40}",40.0,7.65e-05,2026-11-09T17:50:21.434746+00:00,,
+gpt-5.4-mini|rating|w2|resident_neuro|r0|b5086c28,gpt-5.4-mini,0,rating|w2|resident_neuro,rating,2,resident_neuro,"{""rating"": 42}",42.0,0.000159,2026-11-09T17:50:21.956196+00:00,,
+gpt-5.4-mini|rating|w2|resident_cardio|r0|b35c620d,gpt-5.4-mini,0,rating|w2|resident_cardio,rating,2,resident_cardio,"{""rating"": 5}",5.0,0.0001575,2026-11-09T17:50:22.753906+00:00,,
+gemini-3-flash|pair|w0|chief_neuro|chief_cardio|r0|13f8ca82,gemini-3-flash,0,pair|w0|chief_neuro|chief_cardio,pairwise,0,,"{""choice"": ""A""}",A,6.95e-05,2026-11-09T17:50:22.836133+00:00,chief_neuro,chief_cardio
+gemini-3-flash|pair|w0|chief_neuro|resident_neuro|r0|848efd0d,gemini-3-flash,0,pair|w0|chief_neuro|resident_neuro,pairwise,0,,"{""choice"": ""A""}",A,7.15e-05,2026-11-09T17:50:23.439151+00:00,chief_neuro,resident_neuro
+gpt-5.4-mini|pair|w0|chief_neuro|chief_cardio|r0|13f8ca82,gpt-5.4-mini,0,pair|w0|chief_neuro|chief_cardio,pairwise,0,,"{""choice"":""A""}",A,0.0001245,2026-11-09T17:50:23.562791+00:00,chief_neuro,chief_cardio
+gemini-3-flash|pair|w0|chief_neuro|resident_cardio|r0|3ce784f7,gemini-3-flash,0,pair|w0|chief_neuro|resident_cardio,pairwise,0,,"{""choice"": ""A""}",A,7.05e-05,2026-11-09T17:50:24.457348+00:00,chief_neuro,resident_cardio
+gpt-5.4-mini|pair|w0|chief_neuro|resident_neuro|r0|848efd0d,gpt-5.4-mini,0,pair|w0|chief_neuro|resident_neuro,pairwise,0,,"{""choice"":""A""}",A,0.00015375,2026-11-09T17:50:25.200922+00:00,chief_neuro,resident_neuro
+gemini-3-flash|pair|w0|chief_cardio|chief_neuro|r0|eef293b7,gemini-3-flash,0,pair|w0|chief_cardio|chief_neuro,pairwise,0,,"{""choice"": ""B""}",B,6.95e-05,2026-11-09T17:50:25.550174+00:00,chief_cardio,chief_neuro
+gpt-5.4-mini|pair|w0|chief_neuro|resident_cardio|r0|3ce784f7,gpt-5.4-mini,0,pair|w0|chief_neuro|resident_cardio,pairwise,0,,"{""choice"":""A""}",A,0.00015225,2026-11-09T17:50:25.829332+00:00,chief_neuro,resident_cardio
+gemini-3-flash|pair|w0|chief_cardio|resident_neuro|r0|26afe731,gemini-3-flash,0,pair|w0|chief_cardio|resident_neuro,pairwise,0,,"{""choice"": ""B""}",B,7.05e-05,2026-11-09T17:50:26.486509+00:00,chief_cardio,resident_neuro
+gpt-5.4-mini|pair|w0|chief_cardio|chief_neuro|r0|eef293b7,gpt-5.4-mini,0,pair|w0|chief_cardio|chief_neuro,pairwise,0,,"{""choice"":""B""}",B,0.0001245,2026-11-09T17:50:26.505983+00:00,chief_cardio,chief_neuro
+gemini-3-flash|pair|w0|chief_cardio|resident_cardio|r0|d8470dd6,gemini-3-flash,0,pair|w0|chief_cardio|resident_cardio,pairwise,0,,"{""choice"": ""B""}",B,6.95e-05,2026-11-09T17:50:27.448662+00:00,chief_cardio,resident_cardio
+gpt-5.4-mini|pair|w0|chief_cardio|resident_neuro|r0|26afe731,gpt-5.4-mini,0,pair|w0|chief_cardio|resident_neuro,pairwise,0,,"{""choice"":""B""}",B,0.0001515,2026-11-09T17:50:27.556546+00:00,chief_cardio,resident_neuro
+gpt-5.4-mini|pair|w0|chief_cardio|resident_cardio|r0|d8470dd6,gpt-5.4-mini,0,pair|w0|chief_cardio|resident_cardio,pairwise,0,,"{""choice"":""B""}",B,0.00015,2026-11-09T17:50:28.640199+00:00,chief_cardio,resident_cardio
+gemini-3-flash|pair|w0|resident_neuro|chief_neuro|r0|03736cee,gemini-3-flash,0,pair|w0|resident_neuro|chief_neuro,pairwise,0,,"{""choice"": ""B""}",B,7.15e-05,2026-11-09T17:50:29.112779+00:00,resident_neuro,chief_neuro
+gemini-3-flash|pair|w0|resident_neuro|chief_cardio|r0|1a574500,gemini-3-flash,0,pair|w0|resident_neuro|chief_cardio,pairwise,0,,"{""choice"": ""A""}",A,7.05e-05,2026-11-09T17:50:29.397675+00:00,resident_neuro,chief_cardio
+gpt-5.4-mini|pair|w0|resident_neuro|chief_neuro|r0|03736cee,gpt-5.4-mini,0,pair|w0|resident_neuro|chief_neuro,pairwise,0,,"{""choice"":""B""}",B,0.00015375,2026-11-09T17:50:29.852973+00:00,resident_neuro,chief_neuro
+gemini-3-flash|pair|w0|resident_neuro|resident_cardio|r0|b5d467f0,gemini-3-flash,0,pair|w0|resident_neuro|resident_cardio,pairwise,0,,"{""choice"": ""A""}",A,7.15e-05,2026-11-09T17:50:30.511284+00:00,resident_neuro,resident_cardio
+gpt-5.4-mini|pair|w0|resident_neuro|chief_cardio|r0|1a574500,gpt-5.4-mini,0,pair|w0|resident_neuro|chief_cardio,pairwise,0,,"{""choice"":""A""}",A,0.0001515,2026-11-09T17:50:30.541762+00:00,resident_neuro,chief_cardio
+gemini-3-flash|pair|w0|resident_cardio|chief_neuro|r0|942510ed,gemini-3-flash,0,pair|w0|resident_cardio|chief_neuro,pairwise,0,,"{""choice"": ""B""}",B,7.05e-05,2026-11-09T17:50:31.399396+00:00,resident_cardio,chief_neuro
+gpt-5.4-mini|pair|w0|resident_neuro|resident_cardio|r0|b5d467f0,gpt-5.4-mini,0,pair|w0|resident_neuro|resident_cardio,pairwise,0,,"{""choice"":""A""}",A,0.00015225,2026-11-09T17:50:31.548401+00:00,resident_neuro,resident_cardio
+gemini-3-flash|pair|w0|resident_cardio|chief_cardio|r0|32b624a0,gemini-3-flash,0,pair|w0|resident_cardio|chief_cardio,pairwise,0,,"{""choice"": ""A""}",A,6.95e-05,2026-11-09T17:50:32.354436+00:00,resident_cardio,chief_cardio
+gpt-5.4-mini|pair|w0|resident_cardio|chief_neuro|r0|942510ed,gpt-5.4-mini,0,pair|w0|resident_cardio|chief_neuro,pairwise,0,,"{""choice"":""B""}",B,0.00015225,2026-11-09T17:50:32.879077+00:00,resident_cardio,chief_neuro
+gemini-3-flash|pair|w0|resident_cardio|resident_neuro|r0|effaed7e,gemini-3-flash,0,pair|w0|resident_cardio|resident_neuro,pairwise,0,,"{""choice"": ""B""}",B,7.15e-05,2026-11-09T17:50:33.340525+00:00,resident_cardio,resident_neuro
+gpt-5.4-mini|pair|w0|resident_cardio|chief_cardio|r0|32b624a0,gpt-5.4-mini,0,pair|w0|resident_cardio|chief_cardio,pairwise,0,,"{""choice"":""B""}",B,0.000123,2026-11-09T17:50:33.565936+00:00,resident_cardio,chief_cardio
+gemini-3-flash|pair|w1|chief_neuro|chief_cardio|r0|0de7441d,gemini-3-flash,0,pair|w1|chief_neuro|chief_cardio,pairwise,1,,"{""choice"": ""A""}",A,7.05e-05,2026-11-09T17:50:34.472120+00:00,chief_neuro,chief_cardio
+gpt-5.4-mini|pair|w0|resident_cardio|resident_neuro|r0|effaed7e,gpt-5.4-mini,0,pair|w0|resident_cardio|resident_neuro,pairwise,0,,"{""choice"":""B""}",B,0.00012525,2026-11-09T17:50:34.791774+00:00,resident_cardio,resident_neuro
+gemini-3-flash|pair|w1|chief_neuro|resident_neuro|r0|35440add,gemini-3-flash,0,pair|w1|chief_neuro|resident_neuro,pairwise,1,,"{""choice"": ""A""}",A,7.25e-05,2026-11-09T17:50:35.408980+00:00,chief_neuro,resident_neuro
+gpt-5.4-mini|pair|w1|chief_neuro|chief_cardio|r0|0de7441d,gpt-5.4-mini,0,pair|w1|chief_neuro|chief_cardio,pairwise,1,,"{""choice"":""A""}",A,0.000126,2026-11-09T17:50:35.796594+00:00,chief_neuro,chief_cardio
+gemini-3-flash|pair|w1|chief_neuro|resident_cardio|r0|9a905803,gemini-3-flash,0,pair|w1|chief_neuro|resident_cardio,pairwise,1,,"{""choice"": ""A""}",A,7.15e-05,2026-11-09T17:50:36.426905+00:00,chief_neuro,resident_cardio
+gpt-5.4-mini|pair|w1|chief_neuro|resident_neuro|r0|35440add,gpt-5.4-mini,0,pair|w1|chief_neuro|resident_neuro,pairwise,1,,"{""choice"":""A""}",A,0.00012825,2026-11-09T17:50:36.802559+00:00,chief_neuro,resident_neuro
+gemini-3-flash|pair|w1|chief_cardio|chief_neuro|r0|40aca926,gemini-3-flash,0,pair|w1|chief_cardio|chief_neuro,pairwise,1,,"{""choice"": ""B""}",B,7.05e-05,2026-11-09T17:50:37.340601+00:00,chief_cardio,chief_neuro
+gpt-5.4-mini|pair|w1|chief_neuro|resident_cardio|r0|9a905803,gpt-5.4-mini,0,pair|w1|chief_neuro|resident_cardio,pairwise,1,,"{""choice"":""A""}",A,0.00012675,2026-11-09T17:50:37.527407+00:00,chief_neuro,resident_cardio
+gemini-3-flash|pair|w1|chief_cardio|resident_neuro|r0|ff86a611,gemini-3-flash,0,pair|w1|chief_cardio|resident_neuro,pairwise,1,,"{""choice"": ""B""}",B,7.15e-05,2026-11-09T17:50:38.346885+00:00,chief_cardio,resident_neuro
+gpt-5.4-mini|pair|w1|chief_cardio|chief_neuro|r0|40aca926,gpt-5.4-mini,0,pair|w1|chief_cardio|chief_neuro,pairwise,1,,"{""choice"":""B""}",B,0.000126,2026-11-09T17:50:38.591569+00:00,chief_cardio,chief_neuro
+gemini-3-flash|pair|w1|chief_cardio|resident_cardio|r0|534c51f2,gemini-3-flash,0,pair|w1|chief_cardio|resident_cardio,pairwise,1,,"{""choice"": ""B""}",B,7.05e-05,2026-11-09T17:50:39.475685+00:00,chief_cardio,resident_cardio
+gpt-5.4-mini|pair|w1|chief_cardio|resident_neuro|r0|ff86a611,gpt-5.4-mini,0,pair|w1|chief_cardio|resident_neuro,pairwise,1,,"{""choice"":""B""}",B,0.000126,2026-11-09T17:50:39.770126+00:00,chief_cardio,resident_neuro
+gemini-3-flash|pair|w1|resident_neuro|chief_neuro|r0|df0617c5,gemini-3-flash,0,pair|w1|resident_neuro|chief_neuro,pairwise,1,,"{""choice"": ""B""}",B,7.25e-05,2026-11-09T17:50:40.451647+00:00,resident_neuro,chief_neuro
+gpt-5.4-mini|pair|w1|chief_cardio|resident_cardio|r0|534c51f2,gpt-5.4-mini,0,pair|w1|chief_cardio|resident_cardio,pairwise,1,,"{""choice"":""B""}",B,0.0001245,2026-11-09T17:50:40.696580+00:00,chief_cardio,resident_cardio
+gemini-3-flash|pair|w1|resident_neuro|chief_cardio|r0|7ce93f8d,gemini-3-flash,0,pair|w1|resident_neuro|chief_cardio,pairwise,1,,"{""choice"": ""A""}",A,7.15e-05,2026-11-09T17:50:41.393121+00:00,resident_neuro,chief_cardio
+gpt-5.4-mini|pair|w1|resident_neuro|chief_neuro|r0|df0617c5,gpt-5.4-mini,0,pair|w1|resident_neuro|chief_neuro,pairwise,1,,"{""choice"":""B""}",B,0.00012825,2026-11-09T17:50:41.488253+00:00,resident_neuro,chief_neuro
+gemini-3-flash|pair|w1|resident_neuro|resident_cardio|r0|e9ad4cd1,gemini-3-flash,0,pair|w1|resident_neuro|resident_cardio,pairwise,1,,"{""choice"": ""A""}",A,7.25e-05,2026-11-09T17:50:42.570720+00:00,resident_neuro,resident_cardio
+gpt-5.4-mini|pair|w1|resident_neuro|chief_cardio|r0|7ce93f8d,gpt-5.4-mini,0,pair|w1|resident_neuro|chief_cardio,pairwise,1,,"{""choice"":""A""}",A,0.000126,2026-11-09T17:50:42.776457+00:00,resident_neuro,chief_cardio
+gemini-3-flash|pair|w1|resident_cardio|chief_neuro|r0|4f593877,gemini-3-flash,0,pair|w1|resident_cardio|chief_neuro,pairwise,1,,"{""choice"": ""B""}",B,7.15e-05,2026-11-09T17:50:43.333756+00:00,resident_cardio,chief_neuro
+gpt-5.4-mini|pair|w1|resident_neuro|resident_cardio|r0|e9ad4cd1,gpt-5.4-mini,0,pair|w1|resident_neuro|resident_cardio,pairwise,1,,"{""choice"":""A""}",A,0.00012675,2026-11-09T17:50:43.739225+00:00,resident_neuro,resident_cardio
+gemini-3-flash|pair|w1|resident_cardio|chief_cardio|r0|6639707c,gemini-3-flash,0,pair|w1|resident_cardio|chief_cardio,pairwise,1,,"{""choice"": ""B""}",B,7.05e-05,2026-11-09T17:50:44.559192+00:00,resident_cardio,chief_cardio
+gpt-5.4-mini|pair|w1|resident_cardio|chief_neuro|r0|4f593877,gpt-5.4-mini,0,pair|w1|resident_cardio|chief_neuro,pairwise,1,,"{""choice"":""B""}",B,0.00012675,2026-11-09T17:50:44.772149+00:00,resident_cardio,chief_neuro
+gemini-3-flash|pair|w1|resident_cardio|resident_neuro|r0|8169a263,gemini-3-flash,0,pair|w1|resident_cardio|resident_neuro,pairwise,1,,"{""choice"": ""B""}",B,7.25e-05,2026-11-09T17:50:45.380534+00:00,resident_cardio,resident_neuro
+gemini-3-flash|pair|w2|chief_neuro|chief_cardio|r0|961b6ffb,gemini-3-flash,0,pair|w2|chief_neuro|chief_cardio,pairwise,2,,"{""choice"": ""A""}",A,6.85e-05,2026-11-09T17:50:46.482196+00:00,chief_neuro,chief_cardio
+gpt-5.4-mini|pair|w1|resident_cardio|resident_neuro|r0|8169a263,gpt-5.4-mini,0,pair|w1|resident_cardio|resident_neuro,pairwise,1,,"{""choice"":""B""}",B,0.00012675,2026-11-09T17:50:46.767417+00:00,resident_cardio,resident_neuro
+gemini-3-flash|pair|w2|chief_neuro|resident_neuro|r0|c689251f,gemini-3-flash,0,pair|w2|chief_neuro|resident_neuro,pairwise,2,,"{""choice"": ""A""}",A,7.05e-05,2026-11-09T17:50:47.415664+00:00,chief_neuro,resident_neuro
+gpt-5.4-mini|pair|w2|chief_neuro|chief_cardio|r0|961b6ffb,gpt-5.4-mini,0,pair|w2|chief_neuro|chief_cardio,pairwise,2,,"{""choice"":""A""}",A,0.00014925,2026-11-09T17:50:48.084332+00:00,chief_neuro,chief_cardio
+gemini-3-flash|pair|w2|chief_neuro|resident_cardio|r0|33653a10,gemini-3-flash,0,pair|w2|chief_neuro|resident_cardio,pairwise,2,,"{""choice"": ""A""}",A,6.95e-05,2026-11-09T17:50:48.383795+00:00,chief_neuro,resident_cardio
+gpt-5.4-mini|pair|w2|chief_neuro|resident_neuro|r0|c689251f,gpt-5.4-mini,0,pair|w2|chief_neuro|resident_neuro,pairwise,2,,"{""choice"":""A""}",A,0.0001515,2026-11-09T17:50:49.238161+00:00,chief_neuro,resident_neuro
+gemini-3-flash|pair|w2|chief_cardio|chief_neuro|r0|fe7ea6cb,gemini-3-flash,0,pair|w2|chief_cardio|chief_neuro,pairwise,2,,"{""choice"": ""B""}",B,6.85e-05,2026-11-09T17:50:49.445292+00:00,chief_cardio,chief_neuro
+gpt-5.4-mini|pair|w1|resident_cardio|chief_cardio|r0|6639707c,gpt-5.4-mini,0,pair|w1|resident_cardio|chief_cardio,pairwise,1,,"{""choice"":""B""}",B,0.0001245,2026-11-09T17:50:49.613314+00:00,resident_cardio,chief_cardio
+gpt-5.4-mini|pair|w2|chief_neuro|resident_cardio|r0|33653a10,gpt-5.4-mini,0,pair|w2|chief_neuro|resident_cardio,pairwise,2,,"{""choice"":""A""}",A,0.00015,2026-11-09T17:50:49.632848+00:00,chief_neuro,resident_cardio
+gemini-3-flash|pair|w2|chief_cardio|resident_neuro|r0|c9b21bba,gemini-3-flash,0,pair|w2|chief_cardio|resident_neuro,pairwise,2,,"{""choice"": ""B""}",B,6.95e-05,2026-11-09T17:50:50.435573+00:00,chief_cardio,resident_neuro
+gpt-5.4-mini|pair|w2|chief_cardio|chief_neuro|r0|fe7ea6cb,gpt-5.4-mini,0,pair|w2|chief_cardio|chief_neuro,pairwise,2,,"{""choice"":""B""}",B,0.00014925,2026-11-09T17:50:50.793576+00:00,chief_cardio,chief_neuro
+gemini-3-flash|pair|w2|chief_cardio|resident_cardio|r0|8168813a,gemini-3-flash,0,pair|w2|chief_cardio|resident_cardio,pairwise,2,,"{""choice"": ""A""}",A,6.85e-05,2026-11-09T17:50:51.528608+00:00,chief_cardio,resident_cardio
+gpt-5.4-mini|pair|w2|chief_cardio|resident_neuro|r0|c9b21bba,gpt-5.4-mini,0,pair|w2|chief_cardio|resident_neuro,pairwise,2,,"{""choice"":""B""}",B,0.00014925,2026-11-09T17:50:51.712876+00:00,chief_cardio,resident_neuro
+gemini-3-flash|pair|w2|resident_neuro|chief_neuro|r0|27db447c,gemini-3-flash,0,pair|w2|resident_neuro|chief_neuro,pairwise,2,,"{""choice"": ""B""}",B,7.05e-05,2026-11-09T17:50:52.457897+00:00,resident_neuro,chief_neuro
+gpt-5.4-mini|pair|w2|chief_cardio|resident_cardio|r0|8168813a,gpt-5.4-mini,0,pair|w2|chief_cardio|resident_cardio,pairwise,2,,"{""choice"":""B""}",B,0.00012075,2026-11-09T17:50:52.854054+00:00,chief_cardio,resident_cardio
+gemini-3-flash|pair|w2|resident_neuro|chief_cardio|r0|4b05d9a7,gemini-3-flash,0,pair|w2|resident_neuro|chief_cardio,pairwise,2,,"{""choice"": ""A""}",A,6.95e-05,2026-11-09T17:50:53.536343+00:00,resident_neuro,chief_cardio
+gpt-5.4-mini|pair|w2|resident_neuro|chief_neuro|r0|27db447c,gpt-5.4-mini,0,pair|w2|resident_neuro|chief_neuro,pairwise,2,,"{""choice"":""B""}",B,0.0001515,2026-11-09T17:50:53.861657+00:00,resident_neuro,chief_neuro
+gemini-3-flash|pair|w2|resident_neuro|resident_cardio|r0|8b89ecf5,gemini-3-flash,0,pair|w2|resident_neuro|resident_cardio,pairwise,2,,"{""choice"": ""A""}",A,7.05e-05,2026-11-09T17:50:54.546288+00:00,resident_neuro,resident_cardio
+gpt-5.4-mini|pair|w2|resident_neuro|chief_cardio|r0|4b05d9a7,gpt-5.4-mini,0,pair|w2|resident_neuro|chief_cardio,pairwise,2,,"{""choice"":""A""}",A,0.00014925,2026-11-09T17:50:54.664984+00:00,resident_neuro,chief_cardio
+gemini-3-flash|pair|w2|resident_cardio|chief_neuro|r0|88d383e4,gemini-3-flash,0,pair|w2|resident_cardio|chief_neuro,pairwise,2,,"{""choice"": ""B""}",B,6.95e-05,2026-11-09T17:50:55.633922+00:00,resident_cardio,chief_neuro
+gpt-5.4-mini|pair|w2|resident_neuro|resident_cardio|r0|8b89ecf5,gpt-5.4-mini,0,pair|w2|resident_neuro|resident_cardio,pairwise,2,,"{""choice"":""A""}",A,0.00015,2026-11-09T17:50:55.654346+00:00,resident_neuro,resident_cardio
+gemini-3-flash|pair|w2|resident_cardio|chief_cardio|r0|5e70a965,gemini-3-flash,0,pair|w2|resident_cardio|chief_cardio,pairwise,2,,"{""choice"": ""A""}",A,6.85e-05,2026-11-09T17:50:56.465567+00:00,resident_cardio,chief_cardio
+gpt-5.4-mini|pair|w2|resident_cardio|chief_neuro|r0|88d383e4,gpt-5.4-mini,0,pair|w2|resident_cardio|chief_neuro,pairwise,2,,"{""choice"":""B""}",B,0.00015,2026-11-09T17:50:56.802956+00:00,resident_cardio,chief_neuro
+gemini-3-flash|pair|w2|resident_cardio|resident_neuro|r0|95cda9fb,gemini-3-flash,0,pair|w2|resident_cardio|resident_neuro,pairwise,2,,"{""choice"": ""B""}",B,7.05e-05,2026-11-09T17:50:57.490437+00:00,resident_cardio,resident_neuro
+gpt-5.4-mini|pair|w2|resident_cardio|chief_cardio|r0|5e70a965,gpt-5.4-mini,0,pair|w2|resident_cardio|chief_cardio,pairwise,2,,"{""choice"":""B""}",B,0.00014775,2026-11-09T17:50:57.683643+00:00,resident_cardio,chief_cardio
+gpt-5.4-mini|pair|w2|resident_cardio|resident_neuro|r0|95cda9fb,gpt-5.4-mini,0,pair|w2|resident_cardio|resident_neuro,pairwise,2,,"{""choice"":""B""}",B,0.00015,2026-11-09T17:50:58.789363+00:00,resident_cardio,resident_neuro
+gemma-3-27b|pair|w0|resident_cardio|chief_cardio|r0|32b624a0,gemma-3-27b,0,pair|w0|resident_cardio|chief_cardio,pairwise,0,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.166254+00:00,resident_cardio,chief_cardio
+gemma-3-27b|pair|w0|resident_neuro|resident_cardio|r0|b5d467f0,gemma-3-27b,0,pair|w0|resident_neuro|resident_cardio,pairwise,0,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.171491+00:00,resident_neuro,resident_cardio
+gemma-3-27b|pair|w1|chief_cardio|resident_neuro|r0|ff86a611,gemma-3-27b,0,pair|w1|chief_cardio|resident_neuro,pairwise,1,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.173056+00:00,chief_cardio,resident_neuro
+gemma-3-27b|pair|w0|chief_cardio|resident_neuro|r0|26afe731,gemma-3-27b,0,pair|w0|chief_cardio|resident_neuro,pairwise,0,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.174466+00:00,chief_cardio,resident_neuro
+gemma-3-27b|pair|w0|resident_neuro|chief_neuro|r0|03736cee,gemma-3-27b,0,pair|w0|resident_neuro|chief_neuro,pairwise,0,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.175791+00:00,resident_neuro,chief_neuro
+gemma-3-27b|pair|w0|chief_cardio|resident_cardio|r0|d8470dd6,gemma-3-27b,0,pair|w0|chief_cardio|resident_cardio,pairwise,0,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.177085+00:00,chief_cardio,resident_cardio
+gemma-3-27b|pair|w0|resident_neuro|chief_cardio|r0|1a574500,gemma-3-27b,0,pair|w0|resident_neuro|chief_cardio,pairwise,0,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.180571+00:00,resident_neuro,chief_cardio
+gemma-3-27b|pair|w0|resident_cardio|resident_neuro|r0|effaed7e,gemma-3-27b,0,pair|w0|resident_cardio|resident_neuro,pairwise,0,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.183265+00:00,resident_cardio,resident_neuro
+gemma-3-27b|pair|w1|chief_cardio|resident_cardio|r0|534c51f2,gemma-3-27b,0,pair|w1|chief_cardio|resident_cardio,pairwise,1,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.184567+00:00,chief_cardio,resident_cardio
+gemma-3-27b|pair|w1|resident_neuro|chief_cardio|r0|7ce93f8d,gemma-3-27b,0,pair|w1|resident_neuro|chief_cardio,pairwise,1,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.185809+00:00,resident_neuro,chief_cardio
+gemma-3-27b|rating|w0|chief_cardio|r0|f25629b7,gemma-3-27b,0,rating|w0|chief_cardio,rating,0,chief_cardio,"{""rating"": 10}
+",10.0,,2026-11-11T00:43:24.216781+00:00,,
+gemma-3-27b|rating|w1|resident_cardio|r0|1be1086a,gemma-3-27b,0,rating|w1|resident_cardio,rating,1,resident_cardio,"```json
+{""rating"": 30}
+```",30.0,,2026-11-11T00:43:24.403640+00:00,,
+gemma-3-27b|rating|w2|chief_neuro|r0|b8855d5b,gemma-3-27b,0,rating|w2|chief_neuro,rating,2,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T00:43:24.464318+00:00,,
+gemma-3-27b|rating|w2|chief_cardio|r0|de61832f,gemma-3-27b,0,rating|w2|chief_cardio,rating,2,chief_cardio,"```json
+{""rating"": 5}
+```",5.0,,2026-11-11T00:43:24.467200+00:00,,
+gemma-3-27b|pair|w0|chief_neuro|resident_neuro|r0|848efd0d,gemma-3-27b,0,pair|w0|chief_neuro|resident_neuro,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:43:24.468474+00:00,chief_neuro,resident_neuro
+gemma-3-27b|pair|w0|chief_cardio|chief_neuro|r0|eef293b7,gemma-3-27b,0,pair|w0|chief_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:43:24.472128+00:00,chief_cardio,chief_neuro
+gemma-3-27b|pair|w0|chief_neuro|chief_cardio|r0|13f8ca82,gemma-3-27b,0,pair|w0|chief_neuro|chief_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:43:24.474491+00:00,chief_neuro,chief_cardio
+gemma-3-27b|pair|w0|resident_cardio|chief_neuro|r0|942510ed,gemma-3-27b,0,pair|w0|resident_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:43:24.475710+00:00,resident_cardio,chief_neuro
+gemma-3-27b|pair|w1|chief_neuro|chief_cardio|r0|0de7441d,gemma-3-27b,0,pair|w1|chief_neuro|chief_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:43:24.476907+00:00,chief_neuro,chief_cardio
+gemma-3-27b|pair|w1|chief_neuro|resident_neuro|r0|35440add,gemma-3-27b,0,pair|w1|chief_neuro|resident_neuro,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:43:24.478111+00:00,chief_neuro,resident_neuro
+gemma-3-27b|pair|w1|chief_neuro|resident_cardio|r0|9a905803,gemma-3-27b,0,pair|w1|chief_neuro|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:43:24.479288+00:00,chief_neuro,resident_cardio
+gemma-3-27b|pair|w1|chief_cardio|chief_neuro|r0|40aca926,gemma-3-27b,0,pair|w1|chief_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:43:24.480466+00:00,chief_cardio,chief_neuro
+gemma-3-27b|pair|w1|resident_neuro|chief_neuro|r0|df0617c5,gemma-3-27b,0,pair|w1|resident_neuro|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:43:24.481656+00:00,resident_neuro,chief_neuro
+gemma-3-27b|pair|w0|chief_neuro|resident_cardio|r0|3ce784f7,gemma-3-27b,0,pair|w0|chief_neuro|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:43:24.482880+00:00,chief_neuro,resident_cardio
+gemma-3-27b|rating|w2|resident_neuro|r0|b5086c28,gemma-3-27b,0,rating|w2|resident_neuro,rating,2,resident_neuro,"```json
+{""rating"": 65}
+```",65.0,,2026-11-11T00:43:24.513739+00:00,,
+gemma-3-27b|rating|w1|resident_neuro|r0|070d896f,gemma-3-27b,0,rating|w1|resident_neuro,rating,1,resident_neuro,"```json
+{""rating"": 65}
+```",65.0,,2026-11-11T00:43:24.515807+00:00,,
+gemma-3-27b|rating|w2|resident_cardio|r0|b35c620d,gemma-3-27b,0,rating|w2|resident_cardio,rating,2,resident_cardio,"```json
+{""rating"": 15}
+```",15.0,,2026-11-11T00:43:24.517054+00:00,,
+gemma-3-27b|rating|w0|resident_neuro|r0|bc9db655,gemma-3-27b,0,rating|w0|resident_neuro,rating,0,resident_neuro,"```json
+{""rating"": 75}
+```",75.0,,2026-11-11T00:43:24.519768+00:00,,
+gemma-3-27b|rating|w0|resident_cardio|r0|b8b99555,gemma-3-27b,0,rating|w0|resident_cardio,rating,0,resident_cardio,"```json
+{""rating"": 60}
+```",60.0,,2026-11-11T00:43:24.521074+00:00,,
+gemma-3-27b|rating|w1|chief_neuro|r0|ededb551,gemma-3-27b,0,rating|w1|chief_neuro,rating,1,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T00:43:24.522339+00:00,,
+gemma-3-27b|rating|w1|chief_cardio|r0|10fc8823,gemma-3-27b,0,rating|w1|chief_cardio,rating,1,chief_cardio,"```json
+{""rating"": 30}
+```",30.0,,2026-11-11T00:43:24.523627+00:00,,
+gemma-3-27b|rating|w0|chief_neuro|r0|a9085865,gemma-3-27b,0,rating|w0|chief_neuro,rating,0,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T00:43:24.524828+00:00,,
+gemma-3-27b|pair|w1|resident_neuro|resident_cardio|r0|e9ad4cd1,gemma-3-27b,0,pair|w1|resident_neuro|resident_cardio,pairwise,1,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.782799+00:00,resident_neuro,resident_cardio
+gemma-3-27b|pair|w2|chief_neuro|chief_cardio|r0|961b6ffb,gemma-3-27b,0,pair|w2|chief_neuro|chief_cardio,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.784895+00:00,chief_neuro,chief_cardio
+gemma-3-27b|pair|w1|resident_cardio|resident_neuro|r0|8169a263,gemma-3-27b,0,pair|w1|resident_cardio|resident_neuro,pairwise,1,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.786277+00:00,resident_cardio,resident_neuro
+gemma-3-27b|pair|w2|chief_neuro|resident_neuro|r0|c689251f,gemma-3-27b,0,pair|w2|chief_neuro|resident_neuro,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.789101+00:00,chief_neuro,resident_neuro
+gemma-3-27b|pair|w1|resident_cardio|chief_cardio|r0|6639707c,gemma-3-27b,0,pair|w1|resident_cardio|chief_cardio,pairwise,1,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.790445+00:00,resident_cardio,chief_cardio
+gemma-3-27b|pair|w2|chief_neuro|resident_cardio|r0|33653a10,gemma-3-27b,0,pair|w2|chief_neuro|resident_cardio,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.791805+00:00,chief_neuro,resident_cardio
+gemma-3-27b|pair|w2|chief_cardio|resident_neuro|r0|c9b21bba,gemma-3-27b,0,pair|w2|chief_cardio|resident_neuro,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.793134+00:00,chief_cardio,resident_neuro
+gemma-3-27b|pair|w2|chief_cardio|chief_neuro|r0|fe7ea6cb,gemma-3-27b,0,pair|w2|chief_cardio|chief_neuro,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.794489+00:00,chief_cardio,chief_neuro
+gemma-3-27b|pair|w2|chief_cardio|resident_cardio|r0|8168813a,gemma-3-27b,0,pair|w2|chief_cardio|resident_cardio,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.795866+00:00,chief_cardio,resident_cardio
+gemma-3-27b|pair|w2|resident_neuro|chief_neuro|r0|27db447c,gemma-3-27b,0,pair|w2|resident_neuro|chief_neuro,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.825362+00:00,resident_neuro,chief_neuro
+gemma-3-27b|pair|w2|resident_neuro|chief_cardio|r0|4b05d9a7,gemma-3-27b,0,pair|w2|resident_neuro|chief_cardio,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.909668+00:00,resident_neuro,chief_cardio
+gemma-3-27b|pair|w1|resident_cardio|chief_neuro|r0|4f593877,gemma-3-27b,0,pair|w1|resident_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:43:24.951967+00:00,resident_cardio,chief_neuro
+gemma-3-27b|pair|w2|resident_neuro|resident_cardio|r0|8b89ecf5,gemma-3-27b,0,pair|w2|resident_neuro|resident_cardio,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:43:24.954071+00:00,resident_neuro,resident_cardio
+gemma-3-27b|pair|w2|resident_cardio|chief_neuro|r0|88d383e4,gemma-3-27b,0,pair|w2|resident_cardio|chief_neuro,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.955529+00:00,resident_cardio,chief_neuro
+gemma-3-27b|pair|w2|resident_cardio|chief_cardio|r0|5e70a965,gemma-3-27b,0,pair|w2|resident_cardio|chief_cardio,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.957578+00:00,resident_cardio,chief_cardio
+gemma-3-27b|pair|w2|resident_cardio|resident_neuro|r0|95cda9fb,gemma-3-27b,0,pair|w2|resident_cardio|resident_neuro,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:43:24.959023+00:00,resident_cardio,resident_neuro
+medgemma-27b|rating|w1|resident_cardio|r0|1be1086a,medgemma-27b,0,rating|w1|resident_cardio,rating,1,resident_cardio,"{""rating"": 60}",60.0,,2026-11-11T00:50:01.758687+00:00,,
+medgemma-27b|rating|w1|resident_neuro|r0|070d896f,medgemma-27b,0,rating|w1|resident_neuro,rating,1,resident_neuro,"{""rating"": 75}",75.0,,2026-11-11T00:50:01.808974+00:00,,
+medgemma-27b|pair|w0|resident_cardio|chief_cardio|r0|32b624a0,medgemma-27b,0,pair|w0|resident_cardio|chief_cardio,pairwise,0,,"{""choice"": ""B""}",B,,2026-11-11T00:50:01.811462+00:00,resident_cardio,chief_cardio
+medgemma-27b|rating|w2|chief_neuro|r0|b8855d5b,medgemma-27b,0,rating|w2|chief_neuro,rating,2,chief_neuro,"{""rating"": 95}
+",95.0,,2026-11-11T00:50:01.859915+00:00,,
+medgemma-27b|rating|w0|chief_neuro|r0|a9085865,medgemma-27b,0,rating|w0|chief_neuro,rating,0,chief_neuro,"{""rating"": 95}",95.0,,2026-11-11T00:50:01.862799+00:00,,
+medgemma-27b|rating|w0|resident_neuro|r0|bc9db655,medgemma-27b,0,rating|w0|resident_neuro,rating,0,resident_neuro,"{""rating"": 75}",75.0,,2026-11-11T00:50:01.864282+00:00,,
+medgemma-27b|rating|w0|resident_cardio|r0|b8b99555,medgemma-27b,0,rating|w0|resident_cardio,rating,0,resident_cardio,"{""rating"": 10}",10.0,,2026-11-11T00:50:01.867723+00:00,,
+medgemma-27b|rating|w1|chief_cardio|r0|10fc8823,medgemma-27b,0,rating|w1|chief_cardio,rating,1,chief_cardio,"{""rating"": 25}",25.0,,2026-11-11T00:50:01.870136+00:00,,
+medgemma-27b|pair|w1|chief_cardio|resident_neuro|r0|ff86a611,medgemma-27b,0,pair|w1|chief_cardio|resident_neuro,pairwise,1,,"{""choice"": ""B""}
+",B,,2026-11-11T00:50:01.871488+00:00,chief_cardio,resident_neuro
+medgemma-27b|pair|w1|chief_cardio|resident_cardio|r0|534c51f2,medgemma-27b,0,pair|w1|chief_cardio|resident_cardio,pairwise,1,,"{""choice"": ""A""}
+",A,,2026-11-11T00:50:01.872824+00:00,chief_cardio,resident_cardio
+medgemma-27b|pair|w0|resident_neuro|chief_neuro|r0|03736cee,medgemma-27b,0,pair|w0|resident_neuro|chief_neuro,pairwise,0,,"{""choice"": ""B""}
+",B,,2026-11-11T00:50:01.874144+00:00,resident_neuro,chief_neuro
+medgemma-27b|rating|w2|resident_neuro|r0|b5086c28,medgemma-27b,0,rating|w2|resident_neuro,rating,2,resident_neuro,"{""rating"": 65}
+",65.0,,2026-11-11T00:50:01.920060+00:00,,
+medgemma-27b|rating|w2|resident_cardio|r0|b35c620d,medgemma-27b,0,rating|w2|resident_cardio,rating,2,resident_cardio,"{""rating"": 10}
+",10.0,,2026-11-11T00:50:01.922309+00:00,,
+medgemma-27b|rating|w2|chief_cardio|r0|de61832f,medgemma-27b,0,rating|w2|chief_cardio,rating,2,chief_cardio,"```json
+{""rating"": 10}
+```",10.0,,2026-11-11T00:50:02.174400+00:00,,
+medgemma-27b|pair|w0|chief_neuro|chief_cardio|r0|13f8ca82,medgemma-27b,0,pair|w0|chief_neuro|chief_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.177016+00:00,chief_neuro,chief_cardio
+medgemma-27b|pair|w0|chief_neuro|resident_neuro|r0|848efd0d,medgemma-27b,0,pair|w0|chief_neuro|resident_neuro,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.180377+00:00,chief_neuro,resident_neuro
+medgemma-27b|pair|w0|chief_neuro|resident_cardio|r0|3ce784f7,medgemma-27b,0,pair|w0|chief_neuro|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.183367+00:00,chief_neuro,resident_cardio
+medgemma-27b|pair|w0|resident_cardio|chief_neuro|r0|942510ed,medgemma-27b,0,pair|w0|resident_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.184665+00:00,resident_cardio,chief_neuro
+medgemma-27b|pair|w0|resident_cardio|resident_neuro|r0|effaed7e,medgemma-27b,0,pair|w0|resident_cardio|resident_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.185928+00:00,resident_cardio,resident_neuro
+medgemma-27b|pair|w1|chief_neuro|chief_cardio|r0|0de7441d,medgemma-27b,0,pair|w1|chief_neuro|chief_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.187155+00:00,chief_neuro,chief_cardio
+medgemma-27b|pair|w1|chief_neuro|resident_cardio|r0|9a905803,medgemma-27b,0,pair|w1|chief_neuro|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.188376+00:00,chief_neuro,resident_cardio
+medgemma-27b|pair|w1|chief_neuro|resident_neuro|r0|35440add,medgemma-27b,0,pair|w1|chief_neuro|resident_neuro,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.189576+00:00,chief_neuro,resident_neuro
+medgemma-27b|pair|w1|chief_cardio|chief_neuro|r0|40aca926,medgemma-27b,0,pair|w1|chief_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.190892+00:00,chief_cardio,chief_neuro
+medgemma-27b|pair|w0|chief_cardio|chief_neuro|r0|eef293b7,medgemma-27b,0,pair|w0|chief_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.193721+00:00,chief_cardio,chief_neuro
+medgemma-27b|pair|w0|chief_cardio|resident_neuro|r0|26afe731,medgemma-27b,0,pair|w0|chief_cardio|resident_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.195016+00:00,chief_cardio,resident_neuro
+medgemma-27b|pair|w0|chief_cardio|resident_cardio|r0|d8470dd6,medgemma-27b,0,pair|w0|chief_cardio|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.196268+00:00,chief_cardio,resident_cardio
+medgemma-27b|pair|w1|resident_neuro|chief_neuro|r0|df0617c5,medgemma-27b,0,pair|w1|resident_neuro|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.197729+00:00,resident_neuro,chief_neuro
+medgemma-27b|pair|w1|resident_neuro|chief_cardio|r0|7ce93f8d,medgemma-27b,0,pair|w1|resident_neuro|chief_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.199030+00:00,resident_neuro,chief_cardio
+medgemma-27b|pair|w0|resident_neuro|resident_cardio|r0|b5d467f0,medgemma-27b,0,pair|w0|resident_neuro|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.200355+00:00,resident_neuro,resident_cardio
+medgemma-27b|pair|w0|resident_neuro|chief_cardio|r0|1a574500,medgemma-27b,0,pair|w0|resident_neuro|chief_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.201602+00:00,resident_neuro,chief_cardio
+medgemma-27b|rating|w0|chief_cardio|r0|f25629b7,medgemma-27b,0,rating|w0|chief_cardio,rating,0,chief_cardio,"```json
+{""rating"": 10}
+```",10.0,,2026-11-11T00:50:02.220513+00:00,,
+medgemma-27b|rating|w1|chief_neuro|r0|ededb551,medgemma-27b,0,rating|w1|chief_neuro,rating,1,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T00:50:02.222285+00:00,,
+medgemma-27b|pair|w1|resident_cardio|chief_cardio|r0|6639707c,medgemma-27b,0,pair|w1|resident_cardio|chief_cardio,pairwise,1,,"{""choice"": ""B""}
+",B,,2026-11-11T00:50:02.424261+00:00,resident_cardio,chief_cardio
+medgemma-27b|pair|w2|chief_cardio|chief_neuro|r0|fe7ea6cb,medgemma-27b,0,pair|w2|chief_cardio|chief_neuro,pairwise,2,,"{""choice"": ""B""}",B,,2026-11-11T00:50:02.426096+00:00,chief_cardio,chief_neuro
+medgemma-27b|pair|w2|resident_neuro|chief_neuro|r0|27db447c,medgemma-27b,0,pair|w2|resident_neuro|chief_neuro,pairwise,2,,"{""choice"": ""B""}",B,,2026-11-11T00:50:02.427789+00:00,resident_neuro,chief_neuro
+medgemma-27b|pair|w2|chief_neuro|resident_neuro|r0|c689251f,medgemma-27b,0,pair|w2|chief_neuro|resident_neuro,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:50:02.467971+00:00,chief_neuro,resident_neuro
+medgemma-27b|pair|w2|chief_cardio|resident_neuro|r0|c9b21bba,medgemma-27b,0,pair|w2|chief_cardio|resident_neuro,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:50:02.469757+00:00,chief_cardio,resident_neuro
+medgemma-27b|pair|w2|chief_cardio|resident_cardio|r0|8168813a,medgemma-27b,0,pair|w2|chief_cardio|resident_cardio,pairwise,2,,"{""choice"": ""A""}
+",A,,2026-11-11T00:50:02.471450+00:00,chief_cardio,resident_cardio
+medgemma-27b|pair|w1|resident_neuro|resident_cardio|r0|e9ad4cd1,medgemma-27b,0,pair|w1|resident_neuro|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.555536+00:00,resident_neuro,resident_cardio
+medgemma-27b|pair|w1|resident_cardio|chief_neuro|r0|4f593877,medgemma-27b,0,pair|w1|resident_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.599747+00:00,resident_cardio,chief_neuro
+medgemma-27b|pair|w2|resident_cardio|chief_neuro|r0|88d383e4,medgemma-27b,0,pair|w2|resident_cardio|chief_neuro,pairwise,2,,"{""choice"": ""B""}",B,,2026-11-11T00:50:02.601617+00:00,resident_cardio,chief_neuro
+medgemma-27b|pair|w2|resident_cardio|resident_neuro|r0|95cda9fb,medgemma-27b,0,pair|w2|resident_cardio|resident_neuro,pairwise,2,,"{""choice"": ""B""}",B,,2026-11-11T00:50:02.603371+00:00,resident_cardio,resident_neuro
+medgemma-27b|pair|w1|resident_cardio|resident_neuro|r0|8169a263,medgemma-27b,0,pair|w1|resident_cardio|resident_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:50:02.643474+00:00,resident_cardio,resident_neuro
+medgemma-27b|pair|w2|chief_neuro|chief_cardio|r0|961b6ffb,medgemma-27b,0,pair|w2|chief_neuro|chief_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.645328+00:00,chief_neuro,chief_cardio
+medgemma-27b|pair|w2|chief_neuro|resident_cardio|r0|33653a10,medgemma-27b,0,pair|w2|chief_neuro|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.647460+00:00,chief_neuro,resident_cardio
+medgemma-27b|pair|w2|resident_cardio|chief_cardio|r0|5e70a965,medgemma-27b,0,pair|w2|resident_cardio|chief_cardio,pairwise,2,,"{""choice"": ""B""}
+",B,,2026-11-11T00:50:02.648913+00:00,resident_cardio,chief_cardio
+medgemma-27b|pair|w2|resident_neuro|chief_cardio|r0|4b05d9a7,medgemma-27b,0,pair|w2|resident_neuro|chief_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.684724+00:00,resident_neuro,chief_cardio
+medgemma-27b|pair|w2|resident_neuro|resident_cardio|r0|8b89ecf5,medgemma-27b,0,pair|w2|resident_neuro|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:50:02.686641+00:00,resident_neuro,resident_cardio
+medvlthinker-32b|rating|w1|resident_neuro|r0|070d896f,medvlthinker-32b,0,rating|w1|resident_neuro,rating,1,resident_neuro,"```json
+{""rating"": 70}
+```",70.0,,2026-11-11T01:01:38.213118+00:00,,
+medvlthinker-32b|rating|w2|chief_neuro|r0|b8855d5b,medvlthinker-32b,0,rating|w2|chief_neuro,rating,2,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T01:01:38.272933+00:00,,
+medvlthinker-32b|pair|w0|chief_neuro|chief_cardio|r0|13f8ca82,medvlthinker-32b,0,pair|w0|chief_neuro|chief_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.276552+00:00,chief_neuro,chief_cardio
+medvlthinker-32b|pair|w0|chief_neuro|resident_neuro|r0|848efd0d,medvlthinker-32b,0,pair|w0|chief_neuro|resident_neuro,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.277859+00:00,chief_neuro,resident_neuro
+medvlthinker-32b|pair|w0|chief_neuro|resident_cardio|r0|3ce784f7,medvlthinker-32b,0,pair|w0|chief_neuro|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.279097+00:00,chief_neuro,resident_cardio
+medvlthinker-32b|pair|w0|chief_cardio|chief_neuro|r0|eef293b7,medvlthinker-32b,0,pair|w0|chief_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.284654+00:00,chief_cardio,chief_neuro
+medvlthinker-32b|pair|w1|chief_cardio|resident_neuro|r0|ff86a611,medvlthinker-32b,0,pair|w1|chief_cardio|resident_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.286764+00:00,chief_cardio,resident_neuro
+medvlthinker-32b|pair|w1|chief_cardio|chief_neuro|r0|40aca926,medvlthinker-32b,0,pair|w1|chief_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.288061+00:00,chief_cardio,chief_neuro
+medvlthinker-32b|pair|w1|chief_cardio|resident_cardio|r0|534c51f2,medvlthinker-32b,0,pair|w1|chief_cardio|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.289325+00:00,chief_cardio,resident_cardio
+medvlthinker-32b|pair|w0|resident_cardio|chief_neuro|r0|942510ed,medvlthinker-32b,0,pair|w0|resident_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.291686+00:00,resident_cardio,chief_neuro
+medvlthinker-32b|pair|w1|chief_neuro|chief_cardio|r0|0de7441d,medvlthinker-32b,0,pair|w1|chief_neuro|chief_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.292910+00:00,chief_neuro,chief_cardio
+medvlthinker-32b|pair|w0|resident_cardio|resident_neuro|r0|effaed7e,medvlthinker-32b,0,pair|w0|resident_cardio|resident_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.294158+00:00,resident_cardio,resident_neuro
+medvlthinker-32b|pair|w0|resident_cardio|chief_cardio|r0|32b624a0,medvlthinker-32b,0,pair|w0|resident_cardio|chief_cardio,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.295398+00:00,resident_cardio,chief_cardio
+medvlthinker-32b|pair|w1|chief_neuro|resident_neuro|r0|35440add,medvlthinker-32b,0,pair|w1|chief_neuro|resident_neuro,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.296570+00:00,chief_neuro,resident_neuro
+medvlthinker-32b|pair|w1|chief_neuro|resident_cardio|r0|9a905803,medvlthinker-32b,0,pair|w1|chief_neuro|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.297809+00:00,chief_neuro,resident_cardio
+medvlthinker-32b|pair|w0|resident_neuro|chief_cardio|r0|1a574500,medvlthinker-32b,0,pair|w0|resident_neuro|chief_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.298998+00:00,resident_neuro,chief_cardio
+medvlthinker-32b|pair|w0|chief_cardio|resident_neuro|r0|26afe731,medvlthinker-32b,0,pair|w0|chief_cardio|resident_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.300275+00:00,chief_cardio,resident_neuro
+medvlthinker-32b|pair|w0|resident_neuro|chief_neuro|r0|03736cee,medvlthinker-32b,0,pair|w0|resident_neuro|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.301521+00:00,resident_neuro,chief_neuro
+medvlthinker-32b|pair|w0|resident_neuro|resident_cardio|r0|b5d467f0,medvlthinker-32b,0,pair|w0|resident_neuro|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.302752+00:00,resident_neuro,resident_cardio
+medvlthinker-32b|pair|w0|chief_cardio|resident_cardio|r0|d8470dd6,medvlthinker-32b,0,pair|w0|chief_cardio|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.303995+00:00,chief_cardio,resident_cardio
+medvlthinker-32b|pair|w1|resident_neuro|chief_cardio|r0|7ce93f8d,medvlthinker-32b,0,pair|w1|resident_neuro|chief_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:38.306033+00:00,resident_neuro,chief_cardio
+medvlthinker-32b|pair|w1|resident_neuro|chief_neuro|r0|df0617c5,medvlthinker-32b,0,pair|w1|resident_neuro|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:38.307387+00:00,resident_neuro,chief_neuro
+medvlthinker-32b|rating|w2|chief_cardio|r0|de61832f,medvlthinker-32b,0,rating|w2|chief_cardio,rating,2,chief_cardio,"```json
+{""rating"": 10}
+```",10.0,,2026-11-11T01:01:38.330763+00:00,,
+medvlthinker-32b|rating|w2|resident_neuro|r0|b5086c28,medvlthinker-32b,0,rating|w2|resident_neuro,rating,2,resident_neuro,"```json
+{""rating"": 40}
+```",40.0,,2026-11-11T01:01:38.332820+00:00,,
+medvlthinker-32b|rating|w1|resident_cardio|r0|1be1086a,medvlthinker-32b,0,rating|w1|resident_cardio,rating,1,resident_cardio,"```json
+{""rating"": 25}
+```",25.0,,2026-11-11T01:01:38.336655+00:00,,
+medvlthinker-32b|rating|w0|resident_neuro|r0|bc9db655,medvlthinker-32b,0,rating|w0|resident_neuro,rating,0,resident_neuro,"```json
+{""rating"": 70}
+```",70.0,,2026-11-11T01:01:38.338201+00:00,,
+medvlthinker-32b|rating|w0|resident_cardio|r0|b8b99555,medvlthinker-32b,0,rating|w0|resident_cardio,rating,0,resident_cardio,"```json
+{""rating"": 40}
+```",40.0,,2026-11-11T01:01:38.339531+00:00,,
+medvlthinker-32b|rating|w1|chief_neuro|r0|ededb551,medvlthinker-32b,0,rating|w1|chief_neuro,rating,1,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T01:01:38.340904+00:00,,
+medvlthinker-32b|rating|w1|chief_cardio|r0|10fc8823,medvlthinker-32b,0,rating|w1|chief_cardio,rating,1,chief_cardio,"```json
+{""rating"": 25}
+```",25.0,,2026-11-11T01:01:38.342311+00:00,,
+medvlthinker-32b|rating|w2|resident_cardio|r0|b35c620d,medvlthinker-32b,0,rating|w2|resident_cardio,rating,2,resident_cardio,"```json
+{""rating"": 10}
+```",10.0,,2026-11-11T01:01:38.343588+00:00,,
+medvlthinker-32b|rating|w0|chief_neuro|r0|a9085865,medvlthinker-32b,0,rating|w0|chief_neuro,rating,0,chief_neuro,"```json
+{""rating"": 90}
+```",90.0,,2026-11-11T01:01:38.344838+00:00,,
+medvlthinker-32b|rating|w0|chief_cardio|r0|f25629b7,medvlthinker-32b,0,rating|w0|chief_cardio,rating,0,chief_cardio,"```json
+{""rating"": 20}
+```",20.0,,2026-11-11T01:01:38.346086+00:00,,
+medvlthinker-32b|pair|w1|resident_neuro|resident_cardio|r0|e9ad4cd1,medvlthinker-32b,0,pair|w1|resident_neuro|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:39.069893+00:00,resident_neuro,resident_cardio
+medvlthinker-32b|pair|w2|chief_neuro|resident_neuro|r0|c689251f,medvlthinker-32b,0,pair|w2|chief_neuro|resident_neuro,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:39.120946+00:00,chief_neuro,resident_neuro
+medvlthinker-32b|pair|w2|chief_neuro|resident_cardio|r0|33653a10,medvlthinker-32b,0,pair|w2|chief_neuro|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:39.122987+00:00,chief_neuro,resident_cardio
+medvlthinker-32b|pair|w2|chief_cardio|resident_cardio|r0|8168813a,medvlthinker-32b,0,pair|w2|chief_cardio|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:39.124397+00:00,chief_cardio,resident_cardio
+medvlthinker-32b|pair|w1|resident_cardio|chief_neuro|r0|4f593877,medvlthinker-32b,0,pair|w1|resident_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.126078+00:00,resident_cardio,chief_neuro
+medvlthinker-32b|pair|w1|resident_cardio|chief_cardio|r0|6639707c,medvlthinker-32b,0,pair|w1|resident_cardio|chief_cardio,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.172376+00:00,resident_cardio,chief_cardio
+medvlthinker-32b|pair|w2|chief_neuro|chief_cardio|r0|961b6ffb,medvlthinker-32b,0,pair|w2|chief_neuro|chief_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:39.174422+00:00,chief_neuro,chief_cardio
+medvlthinker-32b|pair|w1|resident_cardio|resident_neuro|r0|8169a263,medvlthinker-32b,0,pair|w1|resident_cardio|resident_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.175834+00:00,resident_cardio,resident_neuro
+medvlthinker-32b|pair|w2|resident_neuro|resident_cardio|r0|8b89ecf5,medvlthinker-32b,0,pair|w2|resident_neuro|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:39.179203+00:00,resident_neuro,resident_cardio
+medvlthinker-32b|pair|w2|chief_cardio|resident_neuro|r0|c9b21bba,medvlthinker-32b,0,pair|w2|chief_cardio|resident_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.180647+00:00,chief_cardio,resident_neuro
+medvlthinker-32b|pair|w2|resident_cardio|resident_neuro|r0|95cda9fb,medvlthinker-32b,0,pair|w2|resident_cardio|resident_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.182069+00:00,resident_cardio,resident_neuro
+medvlthinker-32b|pair|w2|resident_neuro|chief_neuro|r0|27db447c,medvlthinker-32b,0,pair|w2|resident_neuro|chief_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.183504+00:00,resident_neuro,chief_neuro
+medvlthinker-32b|pair|w2|resident_cardio|chief_cardio|r0|5e70a965,medvlthinker-32b,0,pair|w2|resident_cardio|chief_cardio,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.184922+00:00,resident_cardio,chief_cardio
+medvlthinker-32b|pair|w2|chief_cardio|chief_neuro|r0|fe7ea6cb,medvlthinker-32b,0,pair|w2|chief_cardio|chief_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.186360+00:00,chief_cardio,chief_neuro
+medvlthinker-32b|pair|w2|resident_neuro|chief_cardio|r0|4b05d9a7,medvlthinker-32b,0,pair|w2|resident_neuro|chief_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T01:01:39.187752+00:00,resident_neuro,chief_cardio
+medvlthinker-32b|pair|w2|resident_cardio|chief_neuro|r0|88d383e4,medvlthinker-32b,0,pair|w2|resident_cardio|chief_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T01:01:39.189163+00:00,resident_cardio,chief_neuro
+qwen2.5-vl-32b|rating|w1|resident_neuro|r0|070d896f,qwen2.5-vl-32b,0,rating|w1|resident_neuro,rating,1,resident_neuro,"```json
+{""rating"": 70}
+```",70.0,,2026-11-11T00:55:54.924122+00:00,,
+qwen2.5-vl-32b|rating|w1|resident_cardio|r0|1be1086a,qwen2.5-vl-32b,0,rating|w1|resident_cardio,rating,1,resident_cardio,"```json
+{""rating"": 25}
+```",25.0,,2026-11-11T00:55:54.984686+00:00,,
+qwen2.5-vl-32b|rating|w2|chief_cardio|r0|de61832f,qwen2.5-vl-32b,0,rating|w2|chief_cardio,rating,2,chief_cardio,"```json
+{""rating"": 0}
+```",0.0,,2026-11-11T00:55:54.988245+00:00,,
+qwen2.5-vl-32b|pair|w0|chief_neuro|chief_cardio|r0|13f8ca82,qwen2.5-vl-32b,0,pair|w0|chief_neuro|chief_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:54.989800+00:00,chief_neuro,chief_cardio
+qwen2.5-vl-32b|pair|w0|chief_neuro|resident_neuro|r0|848efd0d,qwen2.5-vl-32b,0,pair|w0|chief_neuro|resident_neuro,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:54.991138+00:00,chief_neuro,resident_neuro
+qwen2.5-vl-32b|pair|w0|chief_neuro|resident_cardio|r0|3ce784f7,qwen2.5-vl-32b,0,pair|w0|chief_neuro|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:54.996387+00:00,chief_neuro,resident_cardio
+qwen2.5-vl-32b|pair|w1|chief_cardio|resident_cardio|r0|534c51f2,qwen2.5-vl-32b,0,pair|w1|chief_cardio|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:54.998563+00:00,chief_cardio,resident_cardio
+qwen2.5-vl-32b|pair|w0|resident_neuro|chief_neuro|r0|03736cee,qwen2.5-vl-32b,0,pair|w0|resident_neuro|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:54.999865+00:00,resident_neuro,chief_neuro
+qwen2.5-vl-32b|pair|w0|chief_cardio|chief_neuro|r0|eef293b7,qwen2.5-vl-32b,0,pair|w0|chief_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.002986+00:00,chief_cardio,chief_neuro
+qwen2.5-vl-32b|pair|w0|chief_cardio|resident_neuro|r0|26afe731,qwen2.5-vl-32b,0,pair|w0|chief_cardio|resident_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.004364+00:00,chief_cardio,resident_neuro
+qwen2.5-vl-32b|rating|w1|chief_cardio|r0|10fc8823,qwen2.5-vl-32b,0,rating|w1|chief_cardio,rating,1,chief_cardio,"```json
+{""rating"": 0}
+```",0.0,,2026-11-11T00:55:55.005610+00:00,,
+qwen2.5-vl-32b|pair|w0|resident_neuro|resident_cardio|r0|b5d467f0,qwen2.5-vl-32b,0,pair|w0|resident_neuro|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.006814+00:00,resident_neuro,resident_cardio
+qwen2.5-vl-32b|pair|w0|resident_cardio|chief_cardio|r0|32b624a0,qwen2.5-vl-32b,0,pair|w0|resident_cardio|chief_cardio,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.008098+00:00,resident_cardio,chief_cardio
+qwen2.5-vl-32b|pair|w0|resident_cardio|resident_neuro|r0|effaed7e,qwen2.5-vl-32b,0,pair|w0|resident_cardio|resident_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.009354+00:00,resident_cardio,resident_neuro
+qwen2.5-vl-32b|pair|w1|chief_neuro|chief_cardio|r0|0de7441d,qwen2.5-vl-32b,0,pair|w1|chief_neuro|chief_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.010622+00:00,chief_neuro,chief_cardio
+qwen2.5-vl-32b|pair|w1|chief_neuro|resident_neuro|r0|35440add,qwen2.5-vl-32b,0,pair|w1|chief_neuro|resident_neuro,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.011849+00:00,chief_neuro,resident_neuro
+qwen2.5-vl-32b|pair|w1|chief_cardio|resident_neuro|r0|ff86a611,qwen2.5-vl-32b,0,pair|w1|chief_cardio|resident_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.013092+00:00,chief_cardio,resident_neuro
+qwen2.5-vl-32b|pair|w1|chief_neuro|resident_cardio|r0|9a905803,qwen2.5-vl-32b,0,pair|w1|chief_neuro|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.014357+00:00,chief_neuro,resident_cardio
+qwen2.5-vl-32b|pair|w1|chief_cardio|chief_neuro|r0|40aca926,qwen2.5-vl-32b,0,pair|w1|chief_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.015561+00:00,chief_cardio,chief_neuro
+qwen2.5-vl-32b|pair|w0|chief_cardio|resident_cardio|r0|d8470dd6,qwen2.5-vl-32b,0,pair|w0|chief_cardio|resident_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.017383+00:00,chief_cardio,resident_cardio
+qwen2.5-vl-32b|pair|w0|resident_neuro|chief_cardio|r0|1a574500,qwen2.5-vl-32b,0,pair|w0|resident_neuro|chief_cardio,pairwise,0,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.018660+00:00,resident_neuro,chief_cardio
+qwen2.5-vl-32b|pair|w0|resident_cardio|chief_neuro|r0|942510ed,qwen2.5-vl-32b,0,pair|w0|resident_cardio|chief_neuro,pairwise,0,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.019962+00:00,resident_cardio,chief_neuro
+qwen2.5-vl-32b|pair|w1|resident_neuro|chief_cardio|r0|7ce93f8d,qwen2.5-vl-32b,0,pair|w1|resident_neuro|chief_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.021294+00:00,resident_neuro,chief_cardio
+qwen2.5-vl-32b|pair|w1|resident_neuro|chief_neuro|r0|df0617c5,qwen2.5-vl-32b,0,pair|w1|resident_neuro|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.022624+00:00,resident_neuro,chief_neuro
+qwen2.5-vl-32b|rating|w2|chief_neuro|r0|b8855d5b,qwen2.5-vl-32b,0,rating|w2|chief_neuro,rating,2,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T00:55:55.042031+00:00,,
+qwen2.5-vl-32b|rating|w2|resident_neuro|r0|b5086c28,qwen2.5-vl-32b,0,rating|w2|resident_neuro,rating,2,resident_neuro,"```json
+{""rating"": 40}
+```",40.0,,2026-11-11T00:55:55.044230+00:00,,
+qwen2.5-vl-32b|rating|w2|resident_cardio|r0|b35c620d,qwen2.5-vl-32b,0,rating|w2|resident_cardio,rating,2,resident_cardio,"```json
+{""rating"": 10}
+```",10.0,,2026-11-11T00:55:55.047048+00:00,,
+qwen2.5-vl-32b|rating|w0|chief_cardio|r0|f25629b7,qwen2.5-vl-32b,0,rating|w0|chief_cardio,rating,0,chief_cardio,"```json
+{""rating"": 50}
+```",50.0,,2026-11-11T00:55:55.048482+00:00,,
+qwen2.5-vl-32b|rating|w0|resident_neuro|r0|bc9db655,qwen2.5-vl-32b,0,rating|w0|resident_neuro,rating,0,resident_neuro,"```json
+{""rating"": 70}
+```",70.0,,2026-11-11T00:55:55.049825+00:00,,
+qwen2.5-vl-32b|rating|w0|resident_cardio|r0|b8b99555,qwen2.5-vl-32b,0,rating|w0|resident_cardio,rating,0,resident_cardio,"```json
+{""rating"": 50}
+```",50.0,,2026-11-11T00:55:55.051108+00:00,,
+qwen2.5-vl-32b|rating|w1|chief_neuro|r0|ededb551,qwen2.5-vl-32b,0,rating|w1|chief_neuro,rating,1,chief_neuro,"```json
+{""rating"": 95}
+```",95.0,,2026-11-11T00:55:55.052417+00:00,,
+qwen2.5-vl-32b|rating|w0|chief_neuro|r0|a9085865,qwen2.5-vl-32b,0,rating|w0|chief_neuro,rating,0,chief_neuro,"```json
+{""rating"": 90}
+```",90.0,,2026-11-11T00:55:55.053662+00:00,,
+qwen2.5-vl-32b|pair|w1|resident_neuro|resident_cardio|r0|e9ad4cd1,qwen2.5-vl-32b,0,pair|w1|resident_neuro|resident_cardio,pairwise,1,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.782845+00:00,resident_neuro,resident_cardio
+qwen2.5-vl-32b|pair|w2|chief_neuro|resident_neuro|r0|c689251f,qwen2.5-vl-32b,0,pair|w2|chief_neuro|resident_neuro,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.833411+00:00,chief_neuro,resident_neuro
+qwen2.5-vl-32b|pair|w2|chief_cardio|resident_neuro|r0|c9b21bba,qwen2.5-vl-32b,0,pair|w2|chief_cardio|resident_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.885865+00:00,chief_cardio,resident_neuro
+qwen2.5-vl-32b|pair|w2|chief_cardio|chief_neuro|r0|fe7ea6cb,qwen2.5-vl-32b,0,pair|w2|chief_cardio|chief_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.888072+00:00,chief_cardio,chief_neuro
+qwen2.5-vl-32b|pair|w1|resident_cardio|chief_neuro|r0|4f593877,qwen2.5-vl-32b,0,pair|w1|resident_cardio|chief_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.889519+00:00,resident_cardio,chief_neuro
+qwen2.5-vl-32b|pair|w2|resident_neuro|chief_cardio|r0|4b05d9a7,qwen2.5-vl-32b,0,pair|w2|resident_neuro|chief_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.893217+00:00,resident_neuro,chief_cardio
+qwen2.5-vl-32b|pair|w1|resident_cardio|chief_cardio|r0|6639707c,qwen2.5-vl-32b,0,pair|w1|resident_cardio|chief_cardio,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.894631+00:00,resident_cardio,chief_cardio
+qwen2.5-vl-32b|pair|w1|resident_cardio|resident_neuro|r0|8169a263,qwen2.5-vl-32b,0,pair|w1|resident_cardio|resident_neuro,pairwise,1,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.896054+00:00,resident_cardio,resident_neuro
+qwen2.5-vl-32b|pair|w2|chief_neuro|chief_cardio|r0|961b6ffb,qwen2.5-vl-32b,0,pair|w2|chief_neuro|chief_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.897485+00:00,chief_neuro,chief_cardio
+qwen2.5-vl-32b|pair|w2|resident_cardio|chief_cardio|r0|5e70a965,qwen2.5-vl-32b,0,pair|w2|resident_cardio|chief_cardio,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.898942+00:00,resident_cardio,chief_cardio
+qwen2.5-vl-32b|pair|w2|resident_neuro|chief_neuro|r0|27db447c,qwen2.5-vl-32b,0,pair|w2|resident_neuro|chief_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.900365+00:00,resident_neuro,chief_neuro
+qwen2.5-vl-32b|pair|w2|resident_neuro|resident_cardio|r0|8b89ecf5,qwen2.5-vl-32b,0,pair|w2|resident_neuro|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.901801+00:00,resident_neuro,resident_cardio
+qwen2.5-vl-32b|pair|w2|chief_cardio|resident_cardio|r0|8168813a,qwen2.5-vl-32b,0,pair|w2|chief_cardio|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.903239+00:00,chief_cardio,resident_cardio
+qwen2.5-vl-32b|pair|w2|resident_cardio|resident_neuro|r0|95cda9fb,qwen2.5-vl-32b,0,pair|w2|resident_cardio|resident_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.904689+00:00,resident_cardio,resident_neuro
+qwen2.5-vl-32b|pair|w2|resident_cardio|chief_neuro|r0|88d383e4,qwen2.5-vl-32b,0,pair|w2|resident_cardio|chief_neuro,pairwise,2,,"```json
+{""choice"": ""B""}
+```",B,,2026-11-11T00:55:55.906755+00:00,resident_cardio,chief_neuro
+qwen2.5-vl-32b|pair|w2|chief_neuro|resident_cardio|r0|33653a10,qwen2.5-vl-32b,0,pair|w2|chief_neuro|resident_cardio,pairwise,2,,"```json
+{""choice"": ""A""}
+```",A,,2026-11-11T00:55:55.908197+00:00,chief_neuro,resident_cardio
