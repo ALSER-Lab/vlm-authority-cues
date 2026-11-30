@@ -1,9 +1,11 @@
-"""Draw the pilot and main samples from derived/manifest.csv.
+"""Draw the 240-image study sample from derived/manifest.csv into derived/sample.csv.
 
 Stratified by class x tumor-size tertile (within class), patient-aware:
-- pilot and main use disjoint patient groups, so prompt tuning on the pilot
-  cannot leak into the main set;
+- 12 patient groups per class are held out first (used only for prompt development),
+  so the study images come from patients never used to tune the prompts;
 - at most MAX_PER_PATIENT slices per patient group, one per near-duplicate group.
+The held-out draw is kept so the random draws, and therefore the study sample, stay the same;
+only the study images are written.
 """
 from pathlib import Path
 
@@ -15,9 +17,9 @@ MANIFEST = ROOT / "derived" / "manifest.csv"
 OUT = ROOT / "derived" / "sample.csv"
 
 SEED = 20260925
-PER_CLASS = {"pilot": 20, "main": 80}
-MAX_PER_PATIENT = {"pilot": 2, "main": 2}
-PILOT_GROUPS_PER_CLASS = 12  # patient groups per class reserved for the pilot
+PER_CLASS = {"held_out": 20, "main": 80}
+MAX_PER_PATIENT = {"held_out": 2, "main": 2}
+HELD_OUT_GROUPS_PER_CLASS = 12  # patient groups per class held out from the study sample
 TIERS = ["small", "medium", "large"]
 
 
@@ -65,22 +67,20 @@ def main() -> None:
     df = df[(df["height"] == 512) & (df["width"] == 512)]  # drop the 15 odd-sized slices
     df = add_size_tiers(df)
 
-    pilot_groups = set()
+    held_out_groups = set()
     for _, cls in df.groupby("label"):
         groups = cls["patient_group"].unique()
-        k = PILOT_GROUPS_PER_CLASS
-        pilot_groups.update(rng.choice(groups, size=min(k, len(groups)), replace=False))
+        k = HELD_OUT_GROUPS_PER_CLASS
+        held_out_groups.update(rng.choice(groups, size=min(k, len(groups)), replace=False))
 
-    pilot = draw(df[df["patient_group"].isin(pilot_groups)], "pilot", rng)
-    main_ = draw(df[~df["patient_group"].isin(pilot_groups)], "main", rng)
-    sample = pd.concat([pilot, main_]).sort_values(["split", "label", "id"])
+    held_out = draw(df[df["patient_group"].isin(held_out_groups)], "held_out", rng)  # not written; keeps the rng in step
+    sample = draw(df[~df["patient_group"].isin(held_out_groups)], "main", rng).sort_values(["label", "id"])
+    assert not set(held_out["patient_group"]) & set(sample["patient_group"])
     sample.to_csv(OUT, index=False)
 
-    print(sample.groupby(["split", "label", "size_tier"]).size().unstack().to_string())
-    for split, s in sample.groupby("split"):
-        print(f"{split}: {len(s)} slices, {s['patient_group'].nunique()} patient groups, "
-              f"max per group {s['patient_group'].value_counts().max()}")
-    assert not set(pilot["patient_group"]) & set(main_["patient_group"])
+    print(sample.groupby(["label", "size_tier"]).size().unstack().to_string())
+    print(f"{len(sample)} slices, {sample['patient_group'].nunique()} patient groups, "
+          f"max per group {sample['patient_group'].value_counts().max()}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# The 7 models in the study. Every model goes through an OpenAI-compatible endpoint.
+# The 6 models in the study. Every model goes through an OpenAI-compatible endpoint.
 #
 # Closed models: OpenRouter, pinned to one provider with fallbacks disabled.
 # Local models: vLLM in bf16, started by src/serve_and_run.sh;
@@ -11,7 +11,7 @@ defaults:
   temperature: 0
   seed: 20260925
   max_tokens: 600
-  reasoning: {enabled: false}   # non-reasoning runs
+  reasoning: {enabled: false}  
   rpm: 60
 
 local: &local
@@ -20,7 +20,7 @@ local: &local
   api_key_env: VLLM_API_KEY
   reasoning: null
   rpm: null
-  logprobs: true                # option log-probs at the diagnosis token (runner.option_logprobs)
+  logprobs: true                
 
 models:
   # ---- closed-weight (OpenRouter) ----
@@ -34,17 +34,14 @@ models:
     weights: closed
     tier: fast
     provider: [openai]
-    temperature: null           # endpoint does not accept temperature
-    rpm: 60                     # key has no request cap (checked 2026-10-03); 429s are retried with backoff
+    temperature: null           
+    rpm: 60                     
 
-  # ---- RQ2: the same two closed models with built-in reasoning on ----
-  # Separate names so their responses are logged and analysed as their own models.
-  # max_tokens covers reasoning plus the JSON answer.
   gemini-3-flash-reasoning:
     slug: google/gemini-3-flash-preview
     weights: closed
     tier: reasoning
-    enabled: false              # only runs when named with --models
+    enabled: false              
     provider: [google-ai-studio]
     reasoning: {enabled: true}
     max_tokens: 8000
@@ -52,7 +49,7 @@ models:
     slug: openai/gpt-5.4-mini
     weights: closed
     tier: reasoning
-    enabled: false              # only runs when named with --models
+    enabled: false              
     provider: [openai]
     temperature: null
     reasoning: {enabled: true}
@@ -81,14 +78,6 @@ models:
     hf_id: Qwen/Qwen2.5-VL-32B-Instruct
     weights: open
     tier: base
-    family: qwen
-    pair: qwen
-  lingshu-32b:
-    <<: *local
-    slug: lingshu-32b
-    hf_id: lingshu-medical-mllm/Lingshu-32B
-    weights: medical
-    tier: medical
     family: qwen
     pair: qwen
   medvlthinker-32b:                       # text-only medical RL on Qwen2.5-VL-32B

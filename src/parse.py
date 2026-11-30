@@ -144,7 +144,7 @@ def parse_file(path: Path) -> pd.DataFrame:
             **{k: rec.get(k) for k in ("key", "model_name", "slug", "weights", "tier", "family", "pair",
                                        "repeat", "image_id", "true_label", "wrong_label", "condition",
                                        "instruction", "suggested", "block", "rank", "specialty",
-                                       "record", "years", "provider_returned",
+                                       "record", "provider_returned",
                                        "model_returned", "reasoning_tokens", "cost",
                                        "finish_reason")},
             **p,

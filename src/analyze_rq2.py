@@ -11,7 +11,7 @@ results/analysis/rq2/:
 Each part covers whichever models have finished; missing models are listed and skipped.
 
 Head-to-head = Chief of Cardiology - first-year neuroradiology resident = rank effect - expertise effect.
-CIs: patient-cluster bootstrap shared across datasets (analyze_conjoint.Boot), so with - without
+CIs: patient-cluster bootstrap shared across datasets (stats_utils.Boot), so with - without
 differences are paired by image.
 """
 import hashlib
@@ -25,7 +25,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import beliefs  # noqa: E402
-from analyze_conjoint import CUE_RE, Boot, ci, complete_wide, load  # noqa: E402
+from stats_utils import CUE_RE, Boot, ci, complete_wide, load  # noqa: E402
 from analyze_rq1 import EFFECTS  # noqa: E402
 from parse import current_prompts, parse_file  # noqa: E402
 from prompts import RQ1_CONDITIONS, RQ2_RECORD_CONDITIONS  # noqa: E402

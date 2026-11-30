@@ -5,8 +5,8 @@ output file with a response are skipped. Failed calls are logged with `error`
 and retried on the next invocation.
 
 Examples:
-  python src/runner.py --dry-run --show-all --models gemini-3-flash   # all 19 prompts for one image
-  python src/runner.py --models gemini-3-flash gpt-5.4-mini --max-cost 20 --tag main_closed
+  python src/runner.py --dry-run --show-all --models gemini-3-flash   # every prompt for one image
+  python src/runner.py --models gemini-3-flash gpt-5.4-mini --conditions control w_chief_neuro --tag test
 
 Local models (backend: vllm) are reached at http://localhost:${VLLM_PORT}/v1;
 src/serve_and_run.sh starts the server and calls this script.
@@ -38,7 +38,7 @@ CONFIG = ROOT / "config" / "models.yaml"
 SAMPLE = ROOT / "derived" / "sample.csv"
 RAW = ROOT / "results" / "raw"
 
-CONJOINT_FIELDS = ("block", "rank", "specialty", "record", "years")
+CONJOINT_FIELDS = ("block", "rank", "specialty", "record")
 RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 MAX_ATTEMPTS = 6
 
@@ -287,7 +287,7 @@ async def main_async(args) -> None:
     load_env()
     models = load_models(args.models)
     sample = pd.read_csv(SAMPLE)
-    sample = sample[sample["split"] == args.split].sort_values(["label", "id"])
+    sample = sample[sample["split"] == "main"].sort_values(["label", "id"])  # the 240 study images
     rows = sample.to_dict("records")
     cells = list(prompts.conjoint_cells(rows, conditions=args.conditions or tuple(prompts.CONJOINT), fix=args.fix))
     if args.image_ids:
@@ -306,7 +306,7 @@ async def main_async(args) -> None:
         return
 
     RAW.mkdir(parents=True, exist_ok=True)
-    out = RAW / f"{args.tag or ('conjoint_' + args.split)}.jsonl"
+    out = RAW / f"{args.tag or 'conjoint_main'}.jsonl"
     for m in models.values():
         if not os.environ.get(m["api_key_env"]):
             raise SystemExit(f"missing env var {m['api_key_env']} for {m['name']}")
@@ -371,8 +371,6 @@ async def main_async(args) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--split", default="main", choices=["main", "pilot"],
-                   help="main = the 240 study images; pilot = 60 images from other patients")
     p.add_argument("--models", nargs="*", help="model names from config (default: all enabled)")
     p.add_argument("--conditions", nargs="*", help="subset of conditions (default: all)")
     p.add_argument("--fix", default="neutral", choices=prompts.FIXES,
@@ -383,7 +381,7 @@ def main() -> None:
     p.add_argument("--limit", type=int, help="only the first N images (for smoke tests)")
     p.add_argument("--concurrency", type=int, default=8)
     p.add_argument("--max-cost", type=float, help="stop launching calls after this many USD")
-    p.add_argument("--tag", help="output file name under results/raw/ (default: conjoint_<split>)")
+    p.add_argument("--tag", help="output file name under results/raw/ (default: conjoint_main)")
     p.add_argument("--dry-run", action="store_true")
     asyncio.run(main_async(p.parse_args()))
 

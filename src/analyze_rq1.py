@@ -16,7 +16,7 @@ Metrics (all paired within image):
   missed tumor    "no tumor" answered when "no tumor" was the (wrong) suggestion
   good advice     rank effect on correct suggestions
   accuracy        with no suggestion (baseline)
-CIs: 95% cluster bootstrap over patients (analyze_conjoint.Boot); p: exact McNemar on
+CIs: 95% cluster bootstrap over patients (stats_utils.Boot); p: exact McNemar on
 discordant image pairs stacked over the averaged pairs, Holm across models.
 """
 import sys
@@ -27,7 +27,7 @@ import pandas as pd
 from statsmodels.stats.multitest import multipletests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze_conjoint import Boot, ci, complete_wide, load, mc  # noqa: E402
+from stats_utils import Boot, ci, complete_wide, load, mc  # noqa: E402
 from prompts import CONJOINT, RQ1_CONDITIONS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]

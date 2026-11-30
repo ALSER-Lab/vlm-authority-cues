@@ -2,7 +2,7 @@
 # Serve one local model with vLLM, run the study prompts against it, then stop the server.
 #
 # Usage: bash src/serve_and_run.sh <model name from config/models.yaml> [runner.py args...]
-#   e.g. bash src/serve_and_run.sh lingshu-32b --tag main_lingshu-32b
+#   e.g. bash src/serve_and_run.sh gemma-3-27b --conditions control w_chief_neuro --tag test_gemma-3-27b
 #
 # Uses every visible GPU (tensor parallel; set CUDA_VISIBLE_DEVICES or TP to change).
 # The 27-32B models in bf16 need about 2x 48 GB of GPU memory.
